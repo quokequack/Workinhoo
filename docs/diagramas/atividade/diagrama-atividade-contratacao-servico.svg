@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1580" viewBox="0 0 1160 1580" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Diagrama de atividades: Processo de Contratação de Serviço (Workinhoo)</title>
+<defs><marker id="seta" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.2 L11.2,6 L1,10.8" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter"/></marker></defs>
+<rect x="0" y="0" width="1160" height="1580" fill="#FFFFFF"/>
+<rect x="30" y="58" width="340" height="40" fill="#F2F2F2" stroke="#111111" stroke-width="1.3"/>
+<rect x="30" y="58" width="340" height="1492" fill="none" stroke="#111111" stroke-width="1.3"/>
+<text x="200.0" y="83.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#111111"><tspan x="200.0" dy="0">Contratador</tspan></text>
+<rect x="370" y="58" width="420" height="40" fill="#F2F2F2" stroke="#111111" stroke-width="1.3"/>
+<rect x="370" y="58" width="420" height="1492" fill="none" stroke="#111111" stroke-width="1.3"/>
+<text x="580.0" y="83.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#111111"><tspan x="580.0" dy="0">Sistema Workinhoo</tspan></text>
+<rect x="790" y="58" width="340" height="40" fill="#F2F2F2" stroke="#111111" stroke-width="1.3"/>
+<rect x="790" y="58" width="340" height="1492" fill="none" stroke="#111111" stroke-width="1.3"/>
+<text x="960.0" y="83.0" font-size="14" font-weight="bold" text-anchor="middle" fill="#111111"><tspan x="960.0" dy="0">Prestador</tspan></text>
+<rect x="20" y="20" width="1120" height="1540" fill="none" stroke="#111111" stroke-width="1.3"/>
+<path d="M20,20 H288.734375 V39 L279.734375,48 H20 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="30" y="38.7" font-size="13" fill="#111111"><tspan font-weight="bold">act</tspan> Processo de Contratação de Serviço</text>
+<polyline points="200.0,136.0 200.0,161.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="200.0,215.0 200.0,243.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="200.0,297.0 200.0,324.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="200.0,350.0 200.0,378.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="318.0,405.0 455.0,405.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="580.0,425.0 580.0,457.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="567.0,470.0 52.0,470.0 52.0,337.0 187.0,337.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="580.0,483.0 580.0,516.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="705.0,543.0 842.0,543.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="960.0,563.0 960.0,597.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="960.0,623.0 960.0,651.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="842.0,678.0 705.0,678.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="580.0,698.0 580.0,730.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="593.0,743.0 1108.0,743.0 1108.0,610.0 973.0,610.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="580.0,756.0 580.0,789.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="455.0,816.0 318.0,816.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="200.0,836.0 200.0,872.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="213.0,885.0 445.0,885.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="655.0,885.0 708.0,885.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="200.0,898.0 200.0,968.0 455.0,968.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="580.0,988.0 580.0,1018.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="455.0,1045.0 325.0,1045.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="200.0,1072.0 200.0,1120.0 842.0,1120.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="960.0,1140.0 960.0,1170.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="842.0,1190.0 705.0,1190.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="580.0,1217.0 580.0,1259.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="200.0,1265.0 200.0,1298.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="960.0,1265.0 960.0,1305.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="200.0,1352.0 200.0,1385.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="960.0,1345.0 960.0,1385.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="580.0,1391.0 580.0,1425.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<polyline points="580.0,1479.0 580.0,1503.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#seta)"/>
+<line x1="325.0" y1="1190.0" x2="455.0" y2="1190.0" stroke="#111111" stroke-width="1.1" stroke-dasharray="6 4"/>
+<circle cx="200" cy="126" r="10" fill="#111111"/>
+<rect x="82.0" y="161.0" width="236" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="200.0" y="184.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="200.0" dy="0">Buscar prestadores por</tspan><tspan x="200.0" dy="16">serviço e localização</tspan></text>
+<rect x="82.0" y="243.0" width="236" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="200.0" y="266.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="200.0" dy="0">Consultar perfil e</tspan><tspan x="200.0" dy="16">portfólio do prestador</tspan></text>
+<path d="M200,324.0 L213.0,337 L200,350.0 L187.0,337 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<rect x="82.0" y="378.0" width="236" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="200.0" y="401.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="200.0" dy="0">Solicitar orçamento (serviço,</tspan><tspan x="200.0" dy="16">local, descrição e horário)</tspan></text>
+<rect x="455.0" y="385.0" width="250" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="580.0" y="409.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="580.0" dy="0">Validar dados da solicitação</tspan></text>
+<path d="M580,457.0 L593.0,470 L580,483.0 L567.0,470 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<rect x="455.0" y="516.0" width="250" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="580.0" y="539.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="580.0" dy="0">Registrar solicitação e</tspan><tspan x="580.0" dy="16">notificar o prestador por e-mail</tspan></text>
+<rect x="842.0" y="523.0" width="236" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="960.0" y="547.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="960.0" dy="0">Analisar solicitação recebida</tspan></text>
+<path d="M960,597.0 L973.0,610 L960,623.0 L947.0,610 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<rect x="842.0" y="651.0" width="236" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="960.0" y="674.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="960.0" dy="0">Responder com valor</tspan><tspan x="960.0" dy="16">e condições do serviço</tspan></text>
+<rect x="455.0" y="658.0" width="250" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="580.0" y="682.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="580.0" dy="0">Validar resposta do orçamento</tspan></text>
+<path d="M580,730.0 L593.0,743 L580,756.0 L567.0,743 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<rect x="455.0" y="789.0" width="250" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="580.0" y="812.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="580.0" dy="0">Registrar orçamento e notificar</tspan><tspan x="580.0" dy="16">o contratador por e-mail</tspan></text>
+<rect x="82.0" y="796.0" width="236" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="200.0" y="820.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="200.0" dy="0">Analisar orçamento recebido</tspan></text>
+<path d="M200,872.0 L213.0,885 L200,898.0 L187.0,885 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<rect x="445.0" y="865.0" width="210" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="550.0" y="889.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="550.0" dy="0">Registrar recusa do orçamento</tspan></text>
+<circle cx="720" cy="885" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<circle cx="720" cy="885" r="7" fill="#111111"/>
+<rect x="455.0" y="948.0" width="250" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="580.0" y="972.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="580.0" dy="0">Registrar aceite e criar acordo</tspan></text>
+<rect x="455.0" y="1018.0" width="250" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="580.0" y="1041.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="580.0" dy="0">Encaminhar resumo do orçamento</tspan><tspan x="580.0" dy="16">ao WhatsApp do prestador</tspan></text>
+<rect x="75.0" y="1018.0" width="250" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="200.0" y="1041.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="200.0" dy="0">Combinar detalhes e pagamento</tspan><tspan x="200.0" dy="16">com o prestador (fora da plataforma)</tspan></text>
+<rect x="842.0" y="1100.0" width="236" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="960.0" y="1124.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="960.0" dy="0">Executar o serviço</tspan></text>
+<rect x="842.0" y="1170.0" width="236" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="960.0" y="1194.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="960.0" dy="0">Marcar o serviço como finalizado</tspan></text>
+<rect x="455.0" y="1163.0" width="250" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="580.0" y="1186.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="580.0" dy="0">Encerrar acordo e</tspan><tspan x="580.0" dy="16">gerar recibo do serviço</tspan></text>
+<path d="M75.0,1166.0 H313.0 L325.0,1178.0 V1214.0 H75.0 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<path d="M313.0,1166.0 V1178.0 H325.0" fill="none" stroke="#111111" stroke-width="1.1"/>
+<text x="87.0" y="1186.8" font-size="12" font-weight="normal" text-anchor="start" fill="#111111"><tspan x="87.0" dy="0">Recibo: partes envolvidas, serviço,</tspan><tspan x="87.0" dy="15">valor acordado e data de conclusão.</tspan></text>
+<rect x="110.0" y="1259.0" width="940" height="6" fill="#111111"/>
+<rect x="82.0" y="1298.0" width="236" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="200.0" y="1321.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="200.0" dy="0">Avaliar o prestador</tspan><tspan x="200.0" dy="16">(nota e comentário)</tspan></text>
+<rect x="842.0" y="1305.0" width="236" height="40" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="960.0" y="1329.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="960.0" dy="0">Avaliar o contratador</tspan></text>
+<rect x="110.0" y="1385.0" width="940" height="6" fill="#111111"/>
+<rect x="455.0" y="1425.0" width="250" height="54" rx="15" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="580.0" y="1448.7" font-size="13" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="580.0" dy="0">Registrar avaliações e atualizar</tspan><tspan x="580.0" dy="16">ranking Top 10 por serviço</tspan></text>
+<circle cx="580" cy="1515" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<circle cx="580" cy="1515" r="7" fill="#111111"/>
+<rect x="452.3" y="452.0" width="95.4" height="17" fill="#FFFFFF"/>
+<text x="500.0" y="465.3" font-size="12" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="500.0" dy="0">[dados inválidos]</tspan></text>
+<rect x="585.0" y="488.0" width="34.7" height="17" fill="#FFFFFF"/>
+<text x="588.0" y="501.3" font-size="12" font-weight="normal" text-anchor="start" fill="#111111"><tspan x="588.0" dy="0">[else]</tspan></text>
+<rect x="618.6" y="725.0" width="82.7" height="17" fill="#FFFFFF"/>
+<text x="660.0" y="738.3" font-size="12" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="660.0" dy="0">[valor inválido]</tspan></text>
+<rect x="585.0" y="761.0" width="34.7" height="17" fill="#FFFFFF"/>
+<text x="588.0" y="774.3" font-size="12" font-weight="normal" text-anchor="start" fill="#111111"><tspan x="588.0" dy="0">[else]</tspan></text>
+<rect x="229.0" y="867.0" width="122.0" height="17" fill="#FFFFFF"/>
+<text x="290.0" y="880.3" font-size="12" font-weight="normal" text-anchor="middle" fill="#111111"><tspan x="290.0" dy="0">[orçamento recusado]</tspan></text>
+<rect x="205.0" y="924.0" width="104.7" height="17" fill="#FFFFFF"/>
+<text x="208.0" y="937.3" font-size="12" font-weight="normal" text-anchor="start" fill="#111111"><tspan x="208.0" dy="0">[orçamento aceito]</tspan></text>
+</svg>
