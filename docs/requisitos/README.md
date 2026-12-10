@@ -58,7 +58,7 @@ Os nomes seguem as raias do [diagrama de atividades](../diagramas/atividade/READ
 
 ## 4. Requisitos funcionais
 
-A coluna UC indica os casos de uso do catálogo da equipe ([Discussion #20](https://github.com/quokequack/Workinhoo/discussions/20)) ligados a cada requisito.
+A coluna UC indica os casos de uso do catálogo da equipe ([Discussion #20](https://github.com/quokequack/Workinhoo/discussions/20)) ligados a cada requisito. Os critérios para validar cada requisito estão na seção 4.7.
 
 ### 4.1 Conta e acesso
 
@@ -123,6 +123,45 @@ Esta seção corresponde ao "simulador de orçamento" e ao fechamento do serviç
 | RF30 | Avaliar mutuamente contratador e prestador após a finalização do serviço, com nota e comentário. | Contratador, Prestador | Média | Planejado | UC34, UC35 | Telas `ModalAvaliarPrestador` e `TabAvaliacoes`, sem API |
 | RF31 | Exibir as avaliações e a nota média no perfil do prestador. | Contratador | Média | Planejado | UC38 | `TabAvaliacoes` com dados fictícios |
 | RF32 | Registrar as interações e lembrar as partes de avaliar após o serviço. | Sistema | Baixa | Planejado | UC36, UC43 | Escopo do projeto (wiki) |
+
+### 4.7 Como validar os requisitos funcionais
+
+Critério de aceitação de cada requisito funcional, como na coluna "Como validar / testar" da planilha de levantamento de requisitos da disciplina. Os critérios das funcionalidades que já existem servem de base para os testes em Pest da issue #79.
+
+| ID | Como validar / testar |
+|---|---|
+| RF01 | Cadastrar um usuário com dados válidos e conferir o registro e o login; repetir com e-mail já cadastrado e com foto em formato inválido e conferir a rejeição. |
+| RF02 | Cadastrar um prestador com especialidades e bairros e conferir os vínculos gravados; repetir sem especialidade e sem bairro (e sem "cidade toda") e conferir a rejeição. |
+| RF03 | Com um usuário comum logado, usar o botão do cabeçalho, preencher o passo 2 e conferir que a conta passa a ser de prestador. |
+| RF04 | Entrar com credenciais válidas e conferir a sessão em `GET /api/auth/me`; com senha errada, conferir a recusa. |
+| RF05 | Sair da conta e conferir que `GET /api/auth/me` passa a responder 401. |
+| RF06 | Pedir o código, informar o código recebido e trocar a senha; conferir o login com a nova senha e a recusa de código inválido ou expirado. |
+| RF07 | Pedir o código de confirmação, informá-lo e conferir o preenchimento de `email_verified_at`; com código inválido, conferir a recusa. |
+| RF08 | Escolher uma cidade de AL e conferir que a lista traz só os bairros ativos dessa cidade. |
+| RF09 | Abrir o perfil de um prestador e conferir que sobre, especialidades, área atendida, portfólio e avaliações vêm da API e batem com o cadastro. |
+| RF10 | Listar o portfólio de um prestador e abrir um item, conferindo mídia e descrição. |
+| RF11 | Como prestador, adicionar, editar, trocar a mídia e excluir um item do próprio portfólio; como outro usuário, tentar o mesmo e conferir a resposta 403. |
+| RF12 | Editar descrição, Instagram, especialidades, bairros e localização-base e conferir os novos dados no perfil público. |
+| RF13 | Criar duas categorias com preços diferentes em uma especialidade e conferir a exibição no perfil. |
+| RF14 | Informar preços de referência, serviços extras e formas de pagamento e conferir que aparecem no perfil apenas como informação. |
+| RF15 | Entrar como prestador e conferir o redirecionamento para `/perfil`. |
+| RF16 | Conferir que as categorias exibidas vêm de `GET /api/especialidades` e que cada uma filtra os prestadores. |
+| RF17 | Buscar por serviço com CEP, bairro e cidade e conferir que só aparecem prestadores daquele serviço que atendem a região. |
+| RF18 | Simular uma posição de GPS e conferir o bairro identificado e a ordenação pela distância da localização-base. |
+| RF19 | Com avaliações cadastradas, conferir que o Top 10 de cada serviço segue a ordem das notas. |
+| RF20 | Enviar uma solicitação completa e conferir o registro com o contratador logado, o prestador, a especialidade, o local e o horário; sem descrição, conferir a rejeição. |
+| RF21 | Criar uma solicitação e conferir que um e-mail para o prestador entrou na fila (`Mail::fake`). |
+| RF22 | Responder com valor positivo, com e sem observação, e conferir o registro; com valor zero, negativo ou vazio, conferir a rejeição. |
+| RF23 | Responder uma solicitação e conferir que um e-mail para o contratador entrou na fila (`Mail::fake`). |
+| RF24 | Aceitar e recusar orçamentos respondidos e conferir o campo `aceito`; tentar decidir um orçamento sem resposta ou já decidido e conferir a rejeição. |
+| RF25 | Aceitar um orçamento e conferir que foi criado exatamente um acordo não finalizado; simular falha na criação do acordo e conferir que o aceite foi desfeito. |
+| RF26 | Aceitar um orçamento e conferir que o link gerado usa o telefone do prestador com +55 e traz o resumo do orçamento. |
+| RF27 | Com solicitações e acordos em situações diferentes, conferir a lista e o status exibidos para cada parte. |
+| RF28 | Como prestador do acordo, marcar o serviço como finalizado e conferir o campo `finalizado`; como terceiro, conferir a resposta 403. |
+| RF29 | Finalizar um acordo e conferir o recibo com partes, serviço, valor e data de conclusão, visível para o contratador. |
+| RF30 | Depois da finalização, avaliar pelas duas partes e conferir o registro; antes da finalização, conferir a recusa. |
+| RF31 | Com avaliações registradas, conferir no perfil a lista de avaliações e a nota média calculada. |
+| RF32 | Finalizar um serviço e conferir que as duas partes recebem o lembrete para avaliar. |
 
 ## 5. Requisitos não funcionais
 
