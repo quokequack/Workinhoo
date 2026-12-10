@@ -58,3 +58,9 @@ A resposta do orçamento é registrada e permanece aguardando a decisão do Cont
 - RN05: O valor de um orçamento é maior que zero.
 - As observações do Prestador são opcionais.
 - RN13: Só o prestador destinatário da solicitação pode respondê-la.
+
+## Diagramas relacionados
+
+- [VCP da UC26](../diagramas/vcp/README.md#uc26-responder-orçamento)
+- [Diagrama de sequência da UC26](../diagramas/sequencia/README.md#uc26-responder-orçamento)
+- [Diagrama de comunicação da UC26](../diagramas/comunicacao/README.md#uc26-responder-orçamento)

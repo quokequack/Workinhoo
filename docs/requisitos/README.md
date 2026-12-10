@@ -6,7 +6,7 @@ Artefato da issue [#76](https://github.com/quokequack/Workinhoo/issues/76), mile
 
 O Workinhoo é um PWA de marketplace que aproxima prestadores de serviços informais (costureiras, pedreiros, pintores, eletricistas, tatuadores, reforço escolar e outros) de pessoas que precisam desses serviços, na comunidade local de Alagoas. O sistema funciona como vitrine, ponte de contato e registro básico de interações. Não há intermediação financeira: a negociação final acontece no WhatsApp.
 
-Este documento serve de base para os casos de uso (issue #77), para o diagrama de atividades (issue #78) e para o planejamento das próximas entregas.
+Este documento serve de base para os [casos de uso](../casos-de-uso/README.md) (issue #77), para o [diagrama de atividades](../diagramas/atividade/README.md) (issue #78), para os demais [diagramas UML](../diagramas/README.md) e para o planejamento das próximas entregas.
 
 ## 2. Como ler este documento
 

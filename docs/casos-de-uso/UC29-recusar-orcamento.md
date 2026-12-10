@@ -49,3 +49,9 @@ O orçamento é registrado como recusado, sem a criação de um acordo.
 - RN14: Só o contratador que fez a solicitação pode aceitar ou recusar o orçamento.
 - RN15: Só um orçamento respondido e ainda sem decisão pode ser aceito ou recusado.
 - RN17: A recusa de um orçamento não gera acordo.
+
+## Diagramas relacionados
+
+- [VCP da UC29](../diagramas/vcp/README.md#uc29-recusar-orçamento)
+- [Diagrama de sequência da UC29](../diagramas/sequencia/README.md#uc29-recusar-orçamento)
+- [Diagrama de comunicação da UC29](../diagramas/comunicacao/README.md#uc29-recusar-orçamento)

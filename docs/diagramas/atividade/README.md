@@ -46,7 +46,7 @@ As condições de guarda seguem a convenção apresentada em aula, com `[else]` 
 
 ## Rastreabilidade
 
-A tabela relaciona cada trecho do diagrama aos casos de uso do catálogo da equipe ([Discussion #20](https://github.com/quokequack/Workinhoo/discussions/20)) e ao que já existe no código. Os casos de uso UC25 a UC29 estão detalhados em [docs/casos-de-uso](../../casos-de-uso/README.md), e os requisitos correspondentes estão no [documento de requisitos](../../requisitos/README.md).
+A tabela relaciona cada trecho do diagrama aos casos de uso do catálogo da equipe ([Discussion #20](https://github.com/quokequack/Workinhoo/discussions/20)) e ao que já existe no código. Os casos de uso UC25, UC26, UC27 e UC29 estão detalhados em [casos de uso](../../casos-de-uso/README.md) e realizados nos diagramas [VCP](../vcp/README.md), [de sequência](../sequencia/README.md) e [de comunicação](../comunicacao/README.md); os requisitos correspondentes estão no [documento de requisitos](../../requisitos/README.md).
 
 | Trecho do diagrama | Casos de uso | Implementação atual | Situação |
 |---|---|---|---|

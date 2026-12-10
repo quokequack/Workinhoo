@@ -19,6 +19,17 @@ A UC28 (Enviar orçamento ao WhatsApp) é um caso de uso do Sistema, incluído p
 
 As regras de negócio citadas nos casos de uso (RN05, RN06 e RN12 a RN17) e as restrições de escopo (RP06 e RP08) estão definidas no [documento de requisitos](../requisitos/README.md).
 
+## Realização dos casos de uso
+
+Cada caso de uso principal foi realizado nos diagramas UML da especificação:
+
+| Caso de uso | VCP | Sequência | Comunicação |
+| --- | --- | --- | --- |
+| UC25 | [VCP da UC25](../diagramas/vcp/README.md#uc25-solicitar-orçamento) | [Sequência da UC25](../diagramas/sequencia/README.md#uc25-solicitar-orçamento) | [Comunicação da UC25](../diagramas/comunicacao/README.md#uc25-solicitar-orçamento) |
+| UC26 | [VCP da UC26](../diagramas/vcp/README.md#uc26-responder-orçamento) | [Sequência da UC26](../diagramas/sequencia/README.md#uc26-responder-orçamento) | [Comunicação da UC26](../diagramas/comunicacao/README.md#uc26-responder-orçamento) |
+| UC27 | [VCP da UC27](../diagramas/vcp/README.md#uc27-aceitar-orçamento) | [Sequência da UC27](../diagramas/sequencia/README.md#uc27-aceitar-orçamento) | [Comunicação da UC27](../diagramas/comunicacao/README.md#uc27-aceitar-orçamento) |
+| UC29 | [VCP da UC29](../diagramas/vcp/README.md#uc29-recusar-orçamento) | [Sequência da UC29](../diagramas/sequencia/README.md#uc29-recusar-orçamento) | [Comunicação da UC29](../diagramas/comunicacao/README.md#uc29-recusar-orçamento) |
+
 ## Escopo
 
 Os casos de uso selecionados contemplam o processo de orçamento, desde a solicitação realizada pelo Contratador até o aceite ou a recusa da resposta fornecida pelo Prestador.
@@ -31,6 +42,7 @@ A documentação descreve o comportamento esperado do sistema, considerando os a
 - [Diagrama de Casos de Uso (Discussion #20)](https://github.com/quokequack/Workinhoo/discussions/20)
 - [User Stories e Jobs to be Done (Discussion #21)](https://github.com/quokequack/Workinhoo/discussions/21)
 - [Diagrama de Atividades](../diagramas/atividade/README.md)
+- [Diagramas UML da especificação](../diagramas/README.md)
 - [Documento de requisitos](../requisitos/README.md)
 - [Issue #77: Detalhamento dos casos de uso](https://github.com/quokequack/Workinhoo/issues/77)
 

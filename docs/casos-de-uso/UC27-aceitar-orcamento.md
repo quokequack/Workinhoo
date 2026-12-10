@@ -52,3 +52,9 @@ O orçamento é registrado como aceito, um acordo não finalizado é criado e o 
 - RN15: Só um orçamento respondido e ainda sem decisão pode ser aceito ou recusado.
 - RN16: Cada orçamento aceito origina um único acordo, criado como não finalizado.
 - RP06 e RP08 (restrições de escopo): a negociação final ocorre fora do sistema, pelo WhatsApp, sem intermediação financeira da plataforma.
+
+## Diagramas relacionados
+
+- [VCP da UC27](../diagramas/vcp/README.md#uc27-aceitar-orçamento)
+- [Diagrama de sequência da UC27](../diagramas/sequencia/README.md#uc27-aceitar-orçamento)
+- [Diagrama de comunicação da UC27](../diagramas/comunicacao/README.md#uc27-aceitar-orçamento)

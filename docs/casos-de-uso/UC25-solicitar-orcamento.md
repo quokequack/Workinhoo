@@ -48,3 +48,9 @@ A solicitação de orçamento é registrada e permanece aguardando a resposta do
 ## Regras de Negócio
 
 - RN12: A solicitação de orçamento fica vinculada ao contratador que a fez, ao prestador escolhido e a uma especialidade que esse prestador oferece.
+
+## Diagramas relacionados
+
+- [VCP da UC25](../diagramas/vcp/README.md#uc25-solicitar-orçamento)
+- [Diagrama de sequência da UC25](../diagramas/sequencia/README.md#uc25-solicitar-orçamento)
+- [Diagrama de comunicação da UC25](../diagramas/comunicacao/README.md#uc25-solicitar-orçamento)
