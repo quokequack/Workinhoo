@@ -46,23 +46,23 @@ As condições de guarda seguem a convenção apresentada em aula, com `[else]` 
 
 ## Rastreabilidade
 
-A tabela relaciona cada trecho do diagrama aos casos de uso candidatos (para alinhar com a issue #77) e ao que já existe no `workinhoo-api`.
+A tabela relaciona cada trecho do diagrama aos casos de uso do catálogo da equipe ([Discussion #20](https://github.com/quokequack/Workinhoo/discussions/20)) e ao que já existe no código. Os casos de uso UC25 a UC29 estão detalhados em [docs/casos-de-uso](../../casos-de-uso/README.md), e os requisitos correspondentes estão no [documento de requisitos](../../requisitos/README.md).
 
-| Trecho do diagrama | Caso de uso relacionado | Implementação atual | Situação |
+| Trecho do diagrama | Casos de uso | Implementação atual | Situação |
 |---|---|---|---|
-| Buscar prestadores por serviço e localização | Buscar Prestadores | Modelo de localização descrito na wiki; ainda sem endpoint de busca | Planejado |
-| Consultar perfil e portfólio do prestador | Visualizar Perfil do Prestador | `GET /api/prestadores/{prestador}/portfolios` (`PortfolioController@index`) e tela de detalhes no front | Parcial |
-| Solicitar orçamento, validar, registrar e notificar o prestador | Solicitar Orçamento | `POST /api/orcamentos/nova-solicitacao` (`SolicitacaoOrcamentoRequest`, `CriaSolicitacao`, `NovaSolicitacaoOrcamentoEvent`) | Implementado |
-| Responder com valor e condições, validar, registrar e notificar o contratador | Responder Solicitação de Orçamento | `POST /api/orcamentos/nova-resposta` (`RespostaOrcamentoRequest`, `RespondeSolicitacao`, `RespostaSolicitacaoOrcamentoEvent`) | Implementado |
-| Analisar o orçamento, aceitar ou recusar, criar acordo e encaminhar ao WhatsApp | Aceitar ou Recusar Orçamento | `POST /api/orcamentos/aceitar/{id}` (`OrcamentoService`: `AceitaOrcamento` e `CriaAcordo` em transação), `PUT /api/orcamentos/recusar/{id}` e `GET /api/orcamentos/redirect/{id}` | Implementado (a mensagem enviada ao WhatsApp ainda é apenas uma saudação, e o escopo prevê o resumo do orçamento) |
-| Marcar como finalizado, encerrar acordo e gerar recibo | Finalizar Serviço | Modelos `Acordo` (campo `finalizado`) e `Recibo` (`data_servico`) e `AcordoRequest`; ainda sem rota | Parcial |
-| Avaliações em paralelo, registro e ranking | Avaliar Usuário | Telas `ModalAvaliarPrestador` e `TabAvaliacoes` no front; ainda sem suporte na API | Planejado |
+| Buscar prestadores por serviço e localização | UC18, UC19, UC20, UC39 e UC40 | Modelo de localização descrito na wiki; ainda sem endpoint de busca | Planejado |
+| Consultar perfil e portfólio do prestador | UC22 e UC23 | `GET /api/prestadores/{prestador}/portfolios` (`PortfolioController@index`) e tela de detalhes no front | Parcial |
+| Solicitar orçamento, validar, registrar e notificar o prestador | UC25 | `POST /api/orcamentos/nova-solicitacao` (`SolicitacaoOrcamentoRequest`, `CriaSolicitacao`, `NovaSolicitacaoOrcamentoEvent`) | Parcial (API pronta; a tela ainda não chama a API) |
+| Responder com valor e condições, validar, registrar e notificar o contratador | UC26 | `POST /api/orcamentos/nova-resposta` (`RespostaOrcamentoRequest`, `RespondeSolicitacao`, `RespostaSolicitacaoOrcamentoEvent`) | Parcial (API pronta; ainda sem tela) |
+| Analisar o orçamento, aceitar ou recusar, criar acordo e encaminhar ao WhatsApp | UC27, UC28, UC29, UC33 e UC41 | `POST /api/orcamentos/aceitar/{id}` (`OrcamentoService`: `AceitaOrcamento` e `CriaAcordo` em transação), `PUT /api/orcamentos/recusar/{id}` e `GET /api/orcamentos/redirect/{id}` | Parcial (API pronta, ainda sem tela; a mensagem enviada ao WhatsApp ainda é só uma saudação, e o escopo prevê o resumo do orçamento) |
+| Marcar como finalizado, encerrar acordo e gerar recibo | UC30, UC31 e UC32 | Modelos `Acordo` (campo `finalizado`) e `Recibo` (`data_servico`) e `AcordoRequest`; ainda sem rota | Parcial |
+| Avaliações em paralelo, registro e ranking | UC34, UC35, UC36 e UC37 | Telas `ModalAvaliarPrestador` e `TabAvaliacoes` no front; ainda sem suporte na API | Planejado |
 
 ## Uso no documento da AV2
 
 Sugestão de legenda: **Figura X: Diagrama de atividades do processo de contratação de serviço do Workinhoo.** Fonte: elaborado pelos autores (2026).
 
-O texto das seções "Objetivo" e "Descrição do processo" pode ser reaproveitado no documento. Se a equipe definir outro nome para o ator nos casos de uso (por exemplo, "Cliente" em vez de "Contratador"), basta renomear a raia no arquivo `.drawio` e exportar as imagens novamente.
+O texto das seções "Objetivo" e "Descrição do processo" pode ser reaproveitado no documento. Os nomes das raias (Contratador e Prestador) são os mesmos usados nos casos de uso e no documento de requisitos.
 
 ## Como editar e exportar
 
