@@ -15,6 +15,10 @@ Detalhar os casos de uso relacionados ao processo de orçamento de serviços do 
 | UC27 | [Aceitar orçamento](./UC27-aceitar-orcamento.md) | Contratador |
 | UC29 | [Recusar orçamento](./UC29-recusar-orcamento.md) | Contratador |
 
+A UC28 (Enviar orçamento ao WhatsApp) é um caso de uso do Sistema, incluído pela UC27, e não foi detalhada nesta entrega.
+
+As regras de negócio citadas nos casos de uso (RN05, RN06 e RN12 a RN17) e as restrições de escopo (RP06 e RP08) estão definidas no [documento de requisitos](../requisitos/README.md).
+
 ## Escopo
 
 Os casos de uso selecionados contemplam o processo de orçamento, desde a solicitação realizada pelo Contratador até o aceite ou a recusa da resposta fornecida pelo Prestador.
@@ -24,11 +28,12 @@ A documentação descreve o comportamento esperado do sistema, considerando os a
 ## Referências
 
 - [Escopo do projeto](https://github.com/quokequack/Workinhoo/wiki/Escopo-do-projeto)
-- [Diagrama de Casos de Uso — Discussion #20](https://github.com/quokequack/Workinhoo/discussions/20)
-- [User Stories e Jobs to be Done — Discussion #21](https://github.com/quokequack/Workinhoo/discussions/21)
+- [Diagrama de Casos de Uso (Discussion #20)](https://github.com/quokequack/Workinhoo/discussions/20)
+- [User Stories e Jobs to be Done (Discussion #21)](https://github.com/quokequack/Workinhoo/discussions/21)
 - [Diagrama de Atividades](../diagramas/atividade/README.md)
-- [Issue #77 — Detalhamento dos casos de uso](https://github.com/quokequack/Workinhoo/issues/77)
+- [Documento de requisitos](../requisitos/README.md)
+- [Issue #77: Detalhamento dos casos de uso](https://github.com/quokequack/Workinhoo/issues/77)
 
 ## Observação
 
-A documentação deverá ser compatibilizada com a especificação de requisitos após sua conclusão.
+As regras de negócio dos casos de uso foram compatibilizadas com o documento de requisitos (issue #76).

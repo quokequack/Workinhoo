@@ -1,4 +1,4 @@
-# UC25 — Solicitar orçamento
+# UC25: Solicitar orçamento
 
 ## Sumário
 
@@ -32,7 +32,7 @@ b) O caso de uso termina sem registrar a solicitação.
 
 **Dados inválidos ou incompletos**
 
-a) No passo 5, caso os dados informados sejam inválidos ou incompletos, o sistema informa ao Contratador quais dados precisam ser corrigidos.
+a) No passo 5, caso os dados informados sejam inválidos ou incompletos, ou a especialidade não seja oferecida pelo Prestador (conforme a RN12), o sistema informa ao Contratador quais dados precisam ser corrigidos.
 
 b) O caso de uso retorna ao passo 3.
 
@@ -47,4 +47,4 @@ A solicitação de orçamento é registrada e permanece aguardando a resposta do
 
 ## Regras de Negócio
 
-- A solicitação deve estar associada ao Contratador responsável, ao Prestador selecionado e a uma especialidade oferecida por ele.
+- RN12: A solicitação de orçamento fica vinculada ao contratador que a fez, ao prestador escolhido e a uma especialidade que esse prestador oferece.

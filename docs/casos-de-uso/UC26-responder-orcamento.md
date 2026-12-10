@@ -1,4 +1,4 @@
-# UC26 — Responder orçamento
+# UC26: Responder orçamento
 
 ## Sumário
 
@@ -17,7 +17,7 @@ O Prestador utiliza o sistema para responder a uma solicitação de orçamento r
 4. O sistema apresenta os dados da solicitação selecionada.
 5. O Prestador informa o valor do orçamento e as observações sobre o serviço.
 6. O Prestador confirma o envio da resposta.
-7. O sistema valida os dados informados.
+7. O sistema valida os dados informados (conforme a RN05 e a RN13).
 8. O sistema registra a resposta do orçamento.
 9. O sistema notifica o Contratador por e-mail.
 10. O sistema informa ao Prestador que a resposta foi enviada, e o caso de uso termina.
@@ -40,7 +40,7 @@ b) O caso de uso termina sem registrar a resposta.
 
 **Valor inválido**
 
-a) No passo 7, caso o valor não seja informado ou seja inválido, o sistema informa ao Prestador que o valor deve ser numérico e maior que zero.
+a) No passo 7, caso o valor não seja informado ou não seja maior que zero (conforme a RN05), o sistema informa ao Prestador que o valor deve ser numérico e maior que zero.
 
 b) O caso de uso retorna ao passo 5.
 
@@ -55,6 +55,6 @@ A resposta do orçamento é registrada e permanece aguardando a decisão do Cont
 
 ## Regras de Negócio
 
-- O valor do orçamento deve ser maior que zero.
+- RN05: O valor de um orçamento é maior que zero.
 - As observações do Prestador são opcionais.
-- Somente o Prestador destinatário da solicitação pode respondê-la.
+- RN13: Só o prestador destinatário da solicitação pode respondê-la.
