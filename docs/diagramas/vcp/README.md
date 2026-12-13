@@ -93,15 +93,15 @@ Leitura do diagrama:
 
 ## UC26: Responder orçamento
 
-O Prestador encontra a solicitação na lista de solicitações recebidas (`InicioPrestadorView`) e informa o valor e as observações em `ModalResponderSolicitacao`. O controlador valida a resposta com `RespostaOrcamentoRequest`, que exige um valor numérico maior que zero (RN05), e a registra por meio de `RespondeSolicitacao`. O e-mail para o Contratador é montado em `RespostaSolicitacaoOrcamentoMailable`.
+O Prestador encontra a solicitação na lista de solicitações recebidas (`SecaoSolicitacoesRecebidas`, na `InicioPrestadorView`) e informa o valor e as observações em `ModalResponderSolicitacao`. O controlador valida a resposta com `RespostaOrcamentoRequest`, que exige um valor numérico maior que zero (RN05), e a registra por meio de `RespondeSolicitacao`. O e-mail para o Contratador é montado em `RespostaSolicitacaoOrcamentoMailable`.
 
 ```mermaid
 classDiagram
     direction TB
-    class InicioPrestadorView {
+    class SecaoSolicitacoesRecebidas {
         <<boundary>>
         solicitacoes: Solicitacao[]
-        +abrirResponder(solicitacao) void
+        +abrirResposta(solicitacao) void
     }
     class ModalResponderSolicitacao {
         <<boundary>>
@@ -156,7 +156,7 @@ classDiagram
         descricao: string
         +solicitacoesOrcamento() PrestadorOrcamento[]
     }
-    InicioPrestadorView -- SolicitacaoOrcamentoController
+    SecaoSolicitacoesRecebidas -- SolicitacaoOrcamentoController
     ModalResponderSolicitacao -- SolicitacaoOrcamentoController
     SolicitacaoOrcamentoController -- RespostaOrcamentoRequest
     SolicitacaoOrcamentoController -- RespondeSolicitacao

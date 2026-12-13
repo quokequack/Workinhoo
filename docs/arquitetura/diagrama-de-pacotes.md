@@ -16,7 +16,7 @@ O sistema é formado por dois pacotes principais, que correspondem aos submódul
 |---|---|---|
 | `router` | `index.ts` | Define as rotas da SPA (Vue Router), carrega as telas sob demanda e protege as rotas que exigem sessão |
 | `views` | 15 telas, como `PaginaInicialView`, `PrestadorView` e `InicioContratadorView` | Páginas da aplicação, compostas pelos componentes |
-| `components` | 19 componentes, como `PerfilCabecalho` e `ModalSolicitarOrcamento` | Partes reutilizáveis das telas, incluindo os modais |
+| `components` | 48 componentes, como `PerfilCabecalho` e `ModalSolicitarOrcamento` | Partes reutilizáveis das telas, incluindo os modais |
 | `composables` | `useRecuperacaoSenha.ts` e `useRevelarAoRolar.ts` | Lógica reutilizável escrita com a Composition API do Vue |
 | `stores` | `auth.ts` | Estado global com Pinia, como o usuário autenticado |
 | `services` | `api.ts`, `autenticacao.ts`, `catalogo.ts` e `recuperacaoSenha.ts` | Comunicação com a API por meio do Axios |
