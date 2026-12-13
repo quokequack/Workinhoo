@@ -2,7 +2,7 @@
 
 Esta página apresenta as classes e as interfaces que estruturam o Workinhoo. Na API, as classes da aplicação estendem classes do Laravel e implementam contratos (interfaces) do framework e do pacote `tymon/jwt-auth`; a aplicação não declara interfaces próprias, e as dependências entre as suas classes são resolvidas pelo contêiner de serviços do Laravel, que injeta as instâncias pelos construtores. No front-end, as interfaces TypeScript definem o formato dos dados manipulados pelas telas.
 
-Os diagramas foram construídos a partir do código da branch `main` dos submódulos, em 10/12/2026. A organização das classes em pacotes está no [diagrama de pacotes](./diagrama-de-pacotes.md).
+Os diagramas foram construídos a partir do código da branch `main` da API e da versão do front-end reorganizada nos PRs [#10](https://github.com/quokequack/workinhoo-front/pull/10) e [#11](https://github.com/quokequack/workinhoo-front/pull/11), em 13/12/2026. A organização das classes em pacotes está no [diagrama de pacotes](./diagrama-de-pacotes.md).
 
 ## Hierarquias e contratos da API
 
@@ -265,7 +265,7 @@ classDiagram
 
 ## Interfaces TypeScript do front-end
 
-No front-end, as interfaces TypeScript do arquivo `src/types/prestador.ts` descrevem os dados de um prestador exibidos no perfil, e a interface `AuthUser`, em `src/stores/auth.ts`, descreve o usuário autenticado devolvido por `GET /api/auth/me`. A composição indica que as especialidades, os itens de portfólio e as avaliações fazem parte do objeto `Prestador`.
+No front-end, as interfaces TypeScript do arquivo `src/types/prestador.ts` descrevem os dados de um prestador exibidos no perfil, e a interface `AuthUser`, em `src/types/usuario.ts`, descreve o usuário autenticado devolvido por `GET /api/auth/me`. A composição indica que as especialidades, os itens de portfólio e as avaliações fazem parte do objeto `Prestador`.
 
 ```mermaid
 classDiagram
@@ -336,7 +336,7 @@ classDiagram
     Prestador "1" *-- "*" Avaliacao : avaliacoes
 ```
 
-A interface `BarraRating` descreve cada barra do resumo de notas da aba de avaliações. Na branch `chore/setup-pinia`, ainda não integrada, o componente `ModalResponderSolicitacao` exporta a interface `Solicitacao`, usada na lista de solicitações recebidas pelo Prestador.
+A interface `BarraRating` descreve cada barra do resumo de notas da aba de avaliações. A interface `Solicitacao`, em `src/types/solicitacao.ts` (PR [#10](https://github.com/quokequack/workinhoo-front/pull/10)), descreve cada item da lista de solicitações recebidas pelo Prestador.
 
 ## Referências
 

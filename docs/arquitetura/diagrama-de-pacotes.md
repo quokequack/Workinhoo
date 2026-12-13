@@ -2,7 +2,7 @@
 
 O diagrama de pacotes é um diagrama estrutural da UML que agrupa os elementos do sistema em pacotes e mostra as dependências entre eles. Uma dependência, representada por uma seta tracejada com ponta aberta, indica que os elementos do pacote de origem usam elementos do pacote de destino, de modo que uma mudança no destino pode exigir mudanças na origem (BEZERRA, 2015).
 
-No Workinhoo, os pacotes correspondem às pastas do código: no front-end, às pastas de `src/`; na API, aos namespaces de `app/` e às demais pastas do projeto Laravel. As dependências foram extraídas das declarações `use` (PHP) e `import` (TypeScript) da branch `main` dos dois submódulos, em 10/12/2026, e das referências aos templates de e-mail feitas pelas classes do pacote `Mail`.
+No Workinhoo, os pacotes correspondem às pastas do código: no front-end, às pastas de `src/`; na API, aos namespaces de `app/` e às demais pastas do projeto Laravel. As dependências foram extraídas das declarações `use` (PHP) e `import` (TypeScript) da branch `main` da API e da versão do front-end reorganizada nos PRs [#10](https://github.com/quokequack/workinhoo-front/pull/10) e [#11](https://github.com/quokequack/workinhoo-front/pull/11), em 13/12/2026, e das referências aos templates de e-mail feitas pelas classes do pacote `Mail`.
 
 O modelo é apresentado em dois diagramas: a visão geral do sistema e o detalhamento do pacote `app` da API, onde está a maior parte das classes. Clique em um diagrama para abri-lo em tamanho original.
 
@@ -15,13 +15,15 @@ O sistema é formado por dois pacotes principais, que correspondem aos submódul
 | Pacote | Conteúdo | Responsabilidade |
 |---|---|---|
 | `router` | `index.ts` | Define as rotas da SPA (Vue Router), carrega as telas sob demanda e protege as rotas que exigem sessão |
-| `views` | 9 telas, como `HomeView`, `ProviderDetailsView` e `UsuarioLoggedHomeView` | Páginas da aplicação, compostas pelos componentes |
-| `components` | 24 componentes, como `ProfileHero` e `ModalSolicitarOrcamento` | Partes reutilizáveis das telas, incluindo os modais |
-| `composables` | `useRecuperacaoSenha.ts` | Lógica reutilizável escrita com a Composition API do Vue |
+| `views` | 15 telas, como `PaginaInicialView`, `PrestadorView` e `InicioContratadorView` | Páginas da aplicação, compostas pelos componentes |
+| `components` | 19 componentes, como `PerfilCabecalho` e `ModalSolicitarOrcamento` | Partes reutilizáveis das telas, incluindo os modais |
+| `composables` | `useRecuperacaoSenha.ts` e `useRevelarAoRolar.ts` | Lógica reutilizável escrita com a Composition API do Vue |
 | `stores` | `auth.ts` | Estado global com Pinia, como o usuário autenticado |
-| `services` | `api.ts` e `recuperacaoSenha.ts` | Comunicação com a API por meio do Axios |
-| `types` | `prestador.ts` | Interfaces TypeScript dos dados exibidos nas telas |
-| `assets` | Imagens, ícones e estilos | Recursos estáticos |
+| `services` | `api.ts`, `autenticacao.ts`, `catalogo.ts` e `recuperacaoSenha.ts` | Comunicação com a API por meio do Axios |
+| `types` | `prestador.ts`, `solicitacao.ts` e `usuario.ts` | Interfaces TypeScript dos dados exibidos nas telas |
+| `mocks` | `inicioContratador.ts`, `inicioPrestador.ts` e `prestador.ts` | Dados fictícios das telas que ainda não consomem a API |
+| `utils` | `estrelas.ts` | Funções auxiliares, como a escolha do ícone de estrela pela nota |
+| `assets` | Imagens (WebP), ícones (SVG) e estilos | Recursos estáticos |
 | `routes` | `api.php`, `auth.php` e `web.php` | Associação entre as rotas HTTP e os métodos dos controladores |
 | `app` | 101 classes PHP | Código da aplicação, detalhado no próximo diagrama |
 | `database` | Migrations, seeders e factories | Estrutura e carga inicial do banco de dados |
@@ -54,7 +56,7 @@ O sistema é formado por dois pacotes principais, que correspondem aos submódul
 
 | Pacote | Depende de | Exemplo da dependência |
 |---|---|---|
-| `services` (front) | `routes` (API) | `api.ts` envia as requisições HTTP com JSON |
+| `services` (front) | `routes` (API) | `autenticacao.ts` e `catalogo.ts` usam a instância do Axios de `api.ts` para enviar as requisições HTTP com JSON |
 | `routes` | `Http\Controllers` | `api.php` associa `POST /api/orcamentos/nova-solicitacao` a `SolicitacaoOrcamentoController@novaSolicitacao` |
 | `Http\Controllers` | `Http\Requests`, `Http\Resources`, `Actions`, `Services`, `DTO`, `Events`, `Exceptions`, `Models` | `SolicitacaoOrcamentoController` recebe `SolicitacaoOrcamentoRequest`, monta o `SolicitacaoOrcamentoDTO` e chama `CriaSolicitacao` |
 | `Http\Resources` | `Models` | `PortfolioResource` converte o modelo `Portfolio` |
@@ -74,6 +76,7 @@ O sistema é formado por dois pacotes principais, que correspondem aos submódul
 - Há uma dependência cíclica entre os pacotes `Actions` e `Services`: `ImportaCidades` (Actions) usa o `IbgeClient` (Services), enquanto `OrcamentoService`, `TokenService` e `AlterarSenhaService` (Services) usam classes de Actions. Não há ciclo entre classes, mas mover o `IbgeClient`, que é um cliente de API externa, para um pacote próprio eliminaria o ciclo entre os pacotes.
 - O pacote `DTO` depende de `Http\Requests` porque os métodos `fromRequest` recebem o Form Request. Isso acopla os DTOs à camada HTTP; a dependência inversa (o controlador entregar ao DTO apenas um array validado) tornaria os DTOs reutilizáveis em comandos de console e testes.
 - No front-end, todas as chamadas à API passam pelo pacote `services`, o que centraliza a configuração do Axios (cookies de sessão e token CSRF) em um único ponto.
+- Os pacotes do front-end não têm dependências cíclicas: o tipo do usuário autenticado fica em `types`, e não em `stores`, para que `services` não dependa de `stores`.
 
 ## Arquivos
 
