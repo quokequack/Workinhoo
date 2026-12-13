@@ -56,7 +56,7 @@ A tabela relaciona cada trecho do diagrama aos casos de uso do catálogo da equi
 | Responder com valor e condições, validar, registrar e notificar o contratador | UC26 | `POST /api/orcamentos/nova-resposta` (`RespostaOrcamentoRequest`, `RespondeSolicitacao`, `RespostaSolicitacaoOrcamentoEvent`) | Parcial (API pronta; ainda sem tela) |
 | Analisar o orçamento, aceitar ou recusar, criar acordo e encaminhar ao WhatsApp | UC27, UC28, UC29, UC33 e UC41 | `POST /api/orcamentos/aceitar/{id}` (`OrcamentoService`: `AceitaOrcamento` e `CriaAcordo` em transação), `PUT /api/orcamentos/recusar/{id}` e `GET /api/orcamentos/redirect/{id}` | Parcial (API pronta, ainda sem tela; a mensagem enviada ao WhatsApp ainda é só uma saudação, e o escopo prevê o resumo do orçamento) |
 | Marcar como finalizado, encerrar acordo e gerar recibo | UC30, UC31 e UC32 | Modelos `Acordo` (campo `finalizado`) e `Recibo` (`data_servico`) e `AcordoRequest`; ainda sem rota | Parcial |
-| Avaliações em paralelo, registro e ranking | UC34, UC35, UC36 e UC37 | Telas `ModalAvaliarPrestador` e `TabAvaliacoes` no front; ainda sem suporte na API | Planejado |
+| Avaliações em paralelo, registro e ranking | UC34, UC35, UC36 e UC37 | Telas `ModalAvaliarPrestador` e `AbaAvaliacoes` no front; ainda sem suporte na API | Planejado |
 
 ## Uso no documento da AV2
 

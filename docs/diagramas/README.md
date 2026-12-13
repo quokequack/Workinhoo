@@ -55,12 +55,12 @@ As telas do front-end (componentes Vue) e as mensagens de e-mail (`Mailables`) s
 
 ## Situação da implementação
 
-A tabela resume o que já existe no código para cada caso de uso principal (branch `main` dos submódulos, conferida em 10/12/2026).
+A tabela resume o que já existe no código para cada caso de uso principal (branch `main` da API e PRs abertos do front-end, conferidos em 13/12/2026).
 
 | Caso de uso | API (`workinhoo-api`) | Telas (`workinhoo-front`) | Pendências em relação ao caso de uso |
 |---|---|---|---|
 | UC25 | `POST /api/orcamentos/nova-solicitacao` implementada | `ModalSolicitarOrcamento` pronto, mas ainda sem chamada à API ([#65](https://github.com/quokequack/Workinhoo/issues/65)) | O solicitante está fixo no `SolicitacaoOrcamentoDTO` e a rota não exige sessão; a API ainda não recebe o local, a faixa de horário e as fotos informados na tela; a tela trata a descrição como opcional, mas a API a exige; a verificação da especialidade do prestador (RN12) não é feita |
-| UC26 | `POST /api/orcamentos/nova-resposta` implementada | `ProviderLoggedHomeView` e `ModalResponderSolicitacao` na branch `chore/setup-pinia`, ainda sem chamada à API ([#64](https://github.com/quokequack/Workinhoo/issues/64) e [#67](https://github.com/quokequack/Workinhoo/issues/67)) | Não há rota para listar as solicitações recebidas; a RN13 não é verificada |
+| UC26 | `POST /api/orcamentos/nova-resposta` implementada | `InicioPrestadorView` e `ModalResponderSolicitacao` no PR [#10](https://github.com/quokequack/workinhoo-front/pull/10), ainda sem chamada à API ([#64](https://github.com/quokequack/Workinhoo/issues/64) e [#67](https://github.com/quokequack/Workinhoo/issues/67)) | Não há rota para listar as solicitações recebidas; a RN13 não é verificada |
 | UC27 | `POST /api/orcamentos/aceitar/{idSolicitacao}` e `GET /api/orcamentos/redirect/{idSolicitacao}` implementadas | Tela de detalhes da solicitação planejada ([#71](https://github.com/quokequack/Workinhoo/issues/71)) | A RN14 e a RN15 não são verificadas; a mensagem enviada ao WhatsApp é apenas uma saudação, sem o resumo do orçamento |
 | UC29 | `PUT /api/orcamentos/recusar/{idSolicitacao}` implementada | Tela de detalhes da solicitação planejada ([#71](https://github.com/quokequack/Workinhoo/issues/71)) | A RN14 e a RN15 não são verificadas |
 

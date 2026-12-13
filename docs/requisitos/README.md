@@ -64,12 +64,12 @@ A coluna UC indica os casos de uso do catálogo da equipe ([Discussion #20](http
 
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
-| RF01 | Cadastrar-se informando nome, e-mail, telefone, senha e foto de perfil. | Visitante | Alta | Implementado | UC01 | `POST /api/signup`; `RegisterView` (passo 1) |
-| RF02 | Cadastrar-se também como prestador (passo 2): descrição, Instagram (opcional), cidade, especialidades, bairros atendidos ou cidade toda e localização-base (opcional). | Visitante | Alta | Implementado | UC03 | `POST /api/signup` (bloco `prestador`); `StepServicos` |
+| RF01 | Cadastrar-se informando nome, e-mail, telefone, senha e foto de perfil. | Visitante | Alta | Implementado | UC01 | `POST /api/signup`; `CadastrarView` (passo 1) |
+| RF02 | Cadastrar-se também como prestador (passo 2): descrição, Instagram (opcional), cidade, especialidades, bairros atendidos ou cidade toda e localização-base (opcional). | Visitante | Alta | Implementado | UC03 | `POST /api/signup` (bloco `prestador`); `EtapaServicos` |
 | RF03 | Passar a prestar serviços depois do cadastro, por um botão no cabeçalho que leva ao passo 2. | Contratador | Média | Planejado | UC04 | Não há endpoint para tornar prestador um usuário existente |
-| RF04 | Entrar com e-mail e senha e manter a sessão. | Visitante | Alta | Implementado | UC02 | `POST /api/auth/login`, `GET /api/auth/me`; `LoginView`, store `auth` |
-| RF05 | Sair da conta. | Contratador, Prestador | Alta | Parcial | Fora do catálogo | `POST /api/auth/logout`; o front ainda não chama |
-| RF06 | Recuperar a senha por código enviado ao e-mail. | Visitante | Alta | Implementado | Fora do catálogo | `/recuperar-senha/*`; `RecoverPasswordView` |
+| RF04 | Entrar com e-mail e senha e manter a sessão. | Visitante | Alta | Implementado | UC02 | `POST /api/auth/login`, `GET /api/auth/me`; `EntrarView`, store `auth` |
+| RF05 | Sair da conta. | Contratador, Prestador | Alta | Implementado | Fora do catálogo | `POST /api/auth/logout`; opção "Sair" do `CabecalhoLogado` |
+| RF06 | Recuperar a senha por código enviado ao e-mail. | Visitante | Alta | Implementado | Fora do catálogo | `/recuperar-senha/*`; `RecuperarSenhaView` |
 | RF07 | Confirmar o e-mail por código. | Visitante | Média | Parcial | Fora do catálogo | `POST /api/auth/email/verificacao` e `/verificar`; sem integração no front e sem exigência no login |
 
 ### 4.2 Localização
@@ -83,12 +83,12 @@ A coluna UC indica os casos de uso do catálogo da equipe ([Discussion #20](http
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
 | RF09 | Consultar o perfil público do prestador: sobre, especialidades, área atendida, portfólio e avaliações. | Contratador | Alta | Parcial | UC22 | Rota `/prestadores/:id` com dados fictícios; a API só expõe o portfólio |
-| RF10 | Listar e visualizar os itens do portfólio de um prestador. | Contratador | Média | Parcial | UC23 | `GET /api/prestadores/{prestador}/portfolios` e `GET /api/portfolios/{portfolio}`; `TabPortfolio` com dados fictícios |
+| RF10 | Listar e visualizar os itens do portfólio de um prestador. | Contratador | Média | Parcial | UC23 | `GET /api/prestadores/{prestador}/portfolios` e `GET /api/portfolios/{portfolio}`; `AbaPortfolio` com dados fictícios |
 | RF11 | Gerenciar o próprio portfólio: adicionar item (descrição e foto ou vídeo), editar a descrição, trocar ou remover a mídia e excluir o item. | Prestador | Média | Parcial | UC14 a UC16 | Endpoints `portfolios` com autenticação e política de acesso; sem tela de gestão no front |
 | RF12 | Editar os dados do próprio perfil: descrição, Instagram, especialidades, bairros e localização-base. | Prestador | Média | Planejado | UC05, UC06, UC09 | Não há endpoint de edição |
 | RF13 | Definir categorias dentro de cada especialidade, cada uma com preço próprio (ex.: tatuagem com flash e blackwork). | Prestador | Baixa | Planejado | UC07, UC08 | Escopo do projeto (wiki) |
 | RF14 | Informar preços de referência (hora, diária, quinzena, mês), serviços extras e formas de pagamento aceitas, apenas como informação. | Prestador | Baixa | Planejado | UC10, UC11, UC13 | Escopo do projeto (wiki) |
-| RF15 | Ser direcionado ao próprio perfil após o login. | Prestador | Média | Parcial | UC02 | Rota `/perfil` com telas iniciais; o login redireciona para `/` |
+| RF15 | Ser direcionado ao próprio perfil após o login. | Prestador | Média | Parcial | UC02 | Rota `/perfil` com telas iniciais; o login redireciona para `/inicio` |
 
 ### 4.4 Busca e descoberta
 
@@ -120,8 +120,8 @@ Esta seção corresponde ao "simulador de orçamento" e ao fechamento do serviç
 
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
-| RF30 | Avaliar mutuamente contratador e prestador após a finalização do serviço, com nota e comentário. | Contratador, Prestador | Média | Planejado | UC34, UC35 | Telas `ModalAvaliarPrestador` e `TabAvaliacoes`, sem API |
-| RF31 | Exibir as avaliações e a nota média no perfil do prestador. | Contratador | Média | Planejado | UC38 | `TabAvaliacoes` com dados fictícios |
+| RF30 | Avaliar mutuamente contratador e prestador após a finalização do serviço, com nota e comentário. | Contratador, Prestador | Média | Planejado | UC34, UC35 | Telas `ModalAvaliarPrestador` e `AbaAvaliacoes`, sem API |
+| RF31 | Exibir as avaliações e a nota média no perfil do prestador. | Contratador | Média | Planejado | UC38 | `AbaAvaliacoes` com dados fictícios |
 | RF32 | Registrar as interações e lembrar as partes de avaliar após o serviço. | Sistema | Baixa | Planejado | UC36, UC43 | Escopo do projeto (wiki) |
 
 ### 4.7 Como validar os requisitos funcionais
