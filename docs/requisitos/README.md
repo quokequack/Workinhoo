@@ -82,8 +82,8 @@ A coluna UC indica os casos de uso do catálogo da equipe ([Discussion #20](http
 
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
-| RF09 | Consultar o perfil público do prestador: sobre, especialidades, área atendida, portfólio e avaliações. | Contratador | Alta | Parcial | UC22 | Rota `/prestadores/:id` com dados fictícios; a API só expõe o portfólio |
-| RF10 | Listar e visualizar os itens do portfólio de um prestador. | Contratador | Média | Parcial | UC23 | `GET /api/prestadores/{prestador}/portfolios` e `GET /api/portfolios/{portfolio}`; `AbaPortfolio` com dados fictícios |
+| RF09 | Consultar o perfil público do prestador: sobre, especialidades, área atendida, portfólio e avaliações. | Contratador | Alta | Implementado | UC22 | `GET /api/prestadores/{id}`; perfil público integrado com especialidades, área, portfólio e avaliações reais |
+| RF10 | Listar e visualizar os itens do portfólio de um prestador. | Contratador | Média | Implementado | UC23 | Perfil público com portfólio real; mídia disponível em `GET /api/prestadores/{id}/portfolio/{uuid}/midia` |
 | RF11 | Gerenciar o próprio portfólio: adicionar item (descrição e foto ou vídeo), editar a descrição, trocar ou remover a mídia e excluir o item. | Prestador | Média | Parcial | UC14 a UC16 | Endpoints `portfolios` com autenticação e política de acesso; sem tela de gestão no front |
 | RF12 | Editar os dados do próprio perfil: descrição, Instagram, especialidades, bairros e localização-base. | Prestador | Média | Planejado | UC05, UC06, UC09 | Não há endpoint de edição |
 | RF13 | Definir categorias dentro de cada especialidade, cada uma com preço próprio (ex.: tatuagem com flash e blackwork). | Prestador | Baixa | Planejado | UC07, UC08 | Escopo do projeto (wiki) |
@@ -95,9 +95,9 @@ A coluna UC indica os casos de uso do catálogo da equipe ([Discussion #20](http
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
 | RF16 | Navegar por categorias de serviço (especialidades). | Contratador | Média | Parcial | Fora do catálogo | `GET /api/especialidades`; a home logada usa categorias fixas no front |
-| RF17 | Buscar prestadores por serviço e por CEP, bairro ou cidade. | Contratador | Alta | Planejado | UC18, UC19, UC40 | Não há endpoint de busca |
+| RF17 | Buscar prestadores por serviço e por CEP, bairro ou cidade. | Contratador | Alta | Parcial | UC18, UC19, UC40 | `GET /api/prestadores` e tela `/prestadores` com filtros por nome/serviço, cidade e bairro; busca por CEP pendente |
 | RF18 | Buscar prestadores "perto de mim": identificar o bairro do usuário pelo GPS (centroide mais próximo, fórmula de Haversine) e listar quem atende o bairro ou a cidade toda, ordenados pela distância da localização-base. | Contratador | Alta | Planejado | UC20, UC24, UC39 | Modelo descrito na wiki (Modelo de localização); dados de bairros já existem |
-| RF19 | Exibir o Top 10 de prestadores por serviço, com base nas avaliações. | Contratador | Média | Planejado | UC21, UC37 | Escopo do projeto (wiki); a home logada mostra destaques fictícios |
+| RF19 | Exibir o Top 10 de prestadores por serviço, com base nas avaliações. | Contratador | Média | Planejado | UC21, UC37 | Escopo do projeto (wiki); a home lista prestadores reais disponíveis, sem ranking |
 
 ### 4.5 Orçamento e contratação
 
@@ -121,7 +121,7 @@ Esta seção corresponde ao "simulador de orçamento" e ao fechamento do serviç
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
 | RF30 | Avaliar mutuamente contratador e prestador após a finalização do serviço, com nota e comentário. | Contratador, Prestador | Média | Planejado | UC34, UC35 | Telas `ModalAvaliarPrestador` e `AbaAvaliacoes`, sem API |
-| RF31 | Exibir as avaliações e a nota média no perfil do prestador. | Contratador | Média | Planejado | UC38 | `AbaAvaliacoes` com dados fictícios |
+| RF31 | Exibir as avaliações e a nota média no perfil do prestador. | Contratador | Média | Implementado | UC38 | Perfil público integrado à API com avaliações, média e quantidade reais |
 | RF32 | Registrar as interações e lembrar as partes de avaliar após o serviço. | Sistema | Baixa | Planejado | UC36, UC43 | Escopo do projeto (wiki) |
 
 ### 4.7 Como validar os requisitos funcionais
