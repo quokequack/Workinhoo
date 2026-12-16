@@ -1,133 +1,406 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="832" height="1144" viewBox="0 0 640 880" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
-<rect x="0" y="0" width="640" height="880" fill="#ffffff"/>
-<rect x="6" y="6" width="628" height="868" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M6,6 H119.5 V24.0 L111.5,30.0 H6 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="14" y="22.5" font-size="13" fill="#111111"><tspan font-weight="bold">pkg</tspan> Visão geral</text>
-<rect x="34.0" y="66.0" width="87.6" height="22" fill="#ffffff"  stroke="#111111" stroke-width="1.2"/>
-<rect x="34.0" y="88.0" width="450.0" height="758.0" fill="#ffffff" fill-opacity="0" stroke="#111111" stroke-width="1.2"/>
-<text x="44.0" y="81.5" font-size="13" fill="#111111"><tspan font-weight="bold">Workinhoo</tspan></text>
-<rect x="48.0" y="102.0" width="156.2" height="22" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="48.0" y="124.0" width="422.0" height="419.0" fill="#ffffff" fill-opacity="0" stroke="#111111" stroke-width="1.2"/>
-<text x="58.0" y="117.5" font-size="13" fill="#111111"><tspan font-size="11">«SPA»</tspan><tspan font-weight="bold" dx="4">workinhoo-front</tspan></text>
-<rect x="56.0" y="573.0" width="174.3" height="22" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="56.0" y="595.0" width="406.0" height="237.0" fill="#ffffff" fill-opacity="0" stroke="#111111" stroke-width="1.2"/>
-<text x="66.0" y="588.5" font-size="13" fill="#111111"><tspan font-size="11">«API REST»</tspan><tspan font-weight="bold" dx="4">workinhoo-api</tspan></text>
-<path d="M260.0,179.0 C260.0,190.0 260.0,198.0 260.0,210.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M264.5,200.0 L260.0,210.0 L255.5,200.0" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M300.0,179.0 C330.0,215.0 338.0,300.0 345.0,375.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M348.5,364.6 L345.0,375.0 L339.6,365.4" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M225.0,251.0 C200.0,266.0 165.0,278.0 140.0,290.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M151.0,289.7 L140.0,290.0 L147.1,281.6" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M260.0,251.0 C260.0,264.0 260.0,276.0 260.0,290.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M264.5,280.0 L260.0,290.0 L255.5,280.0" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M295.0,251.0 C330.0,264.0 365.0,276.0 392.0,290.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M385.1,281.4 L392.0,290.0 L381.0,289.4" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M232.0,251.0 C195.0,285.0 180.0,335.0 172.0,375.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M178.4,366.0 L172.0,375.0 L169.6,364.3" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M290.0,251.0 C318.0,290.0 318.0,340.0 315.0,375.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M320.3,365.4 L315.0,375.0 L311.4,364.6" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M220.0,251.0 C180.0,320.0 250.0,410.0 165.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M175.9,458.8 L165.0,460.0 L171.4,451.0" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M215.0,251.0 C175.0,310.0 238.0,380.0 240.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M244.2,449.8 L240.0,460.0 L235.3,450.1" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M302.0,251.0 C332.0,330.0 400.0,345.0 410.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M413.6,449.6 L410.0,460.0 L404.7,450.4" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M125.0,331.0 C130.0,346.0 135.0,360.0 140.0,375.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M141.1,364.1 L140.0,375.0 L132.6,366.9" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M70.0,331.0 C52.0,380.0 60.0,430.0 98.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M92.9,450.3 L98.0,460.0 L87.3,457.3" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M161.5,318.0 C220.0,336.0 270.0,350.0 300.0,375.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M295.2,365.1 L300.0,375.0 L289.4,372.0" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M150.0,331.0 C225.0,362.0 225.0,420.0 230.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M233.2,449.5 L230.0,460.0 L224.3,450.6" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M161.5,326.0 C230.0,362.0 245.0,440.0 370.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M360.8,454.0 L370.0,460.0 L359.4,462.8" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M140.0,416.0 C137.0,430.0 134.0,445.0 130.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M136.9,451.5 L130.0,460.0 L128.3,449.1" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M250.0,331.0 C248.0,380.0 250.0,420.0 252.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M256.0,449.7 L252.0,460.0 L247.0,450.2" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M300.0,331.0 C365.0,345.0 398.0,380.0 425.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M426.0,449.0 L425.0,460.0 L417.5,451.9" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M372.0,331.0 C285.0,345.0 238.0,400.0 285.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M282.3,449.3 L285.0,460.0 L275.3,454.9" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M290.0,416.0 C250.0,445.0 205.0,440.0 172.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M182.9,458.6 L172.0,460.0 L178.3,451.0" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M365.0,416.0 C372.0,430.0 380.0,445.0 385.0,460.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M386.1,449.1 L385.0,460.0 L377.6,451.9" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M160.0,501.0 C230.0,530.0 340.0,530.0 380.0,501.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M369.2,503.3 L380.0,501.0 L374.5,510.5" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M470.0,505.0 C478.0,508.0 486.0,511.0 498.0,514.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M489.3,507.2 L498.0,514.0 L487.2,515.9" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M120.0,501.0 C150.0,560.0 330.0,545.0 378.0,609.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M375.6,598.3 L378.0,609.0 L368.4,603.7" fill="none" stroke="#111111" stroke-width="1.2"/>
-<text x="300.0" y="556.0" font-size="11" text-anchor="middle" fill="#111111" paint-order="stroke" stroke="#ffffff" stroke-width="4">«HTTP/JSON»</text>
-<path d="M100.0,501.0 C140.0,580.0 420.0,540.0 510.0,612.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M505.0,602.2 L510.0,612.0 L499.4,609.2" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M363.7,650.4 C356.5,661.0 347.6,674.3 339.8,685.9 L335.2,692.8" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M337.1,682.0 L335.2,692.8 L344.5,687.0" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M322.0,734.4 C322.0,744.6 322.0,757.3 322.0,768.6 L322.0,776.8" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M317.5,766.8 L322.0,776.8 L326.5,766.8" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M274.2,650.4 C282.5,661.1 292.9,674.6 301.8,686.2 L306.9,692.8" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M297.2,687.6 L306.9,692.8 L304.3,682.1" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M184.3,650.1 C210.4,662.0 243.8,677.1 271.2,689.5 L278.7,692.9" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M267.7,692.8 L278.7,692.9 L271.4,684.7" fill="none" stroke="#111111" stroke-width="1.2"/>
-<path d="M462.0,762.0 C474.0,766.0 486.0,770.0 498.0,773.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
-<path d="M489.3,766.2 L498.0,773.0 L487.2,774.9" fill="none" stroke="#111111" stroke-width="1.2"/>
-<rect x="212.0" y="138.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="212.0" y="147.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="260.0" y="167.5" font-size="13" text-anchor="middle" fill="#111111">router</text>
-<rect x="212.0" y="210.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="212.0" y="219.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="260.0" y="239.5" font-size="13" text-anchor="middle" fill="#111111">views</text>
-<rect x="58.5" y="290.0" width="33.0" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="58.5" y="299.0" width="103.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="110.0" y="319.5" font-size="13" text-anchor="middle" fill="#111111">components</text>
-<rect x="212.0" y="290.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="212.0" y="299.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="260.0" y="319.5" font-size="13" text-anchor="middle" fill="#111111">mocks</text>
-<rect x="364.0" y="290.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="364.0" y="299.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="412.0" y="319.5" font-size="13" text-anchor="middle" fill="#111111">utils</text>
-<rect x="95.5" y="375.0" width="34.9" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="95.5" y="384.0" width="109.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="150.0" y="404.5" font-size="13" text-anchor="middle" fill="#111111">composables</text>
-<rect x="282.0" y="375.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="282.0" y="384.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="330.0" y="404.5" font-size="13" text-anchor="middle" fill="#111111">stores</text>
-<rect x="78.0" y="460.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="78.0" y="469.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="126.0" y="489.5" font-size="13" text-anchor="middle" fill="#111111">services</text>
-<rect x="212.0" y="460.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="212.0" y="469.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="260.0" y="489.5" font-size="13" text-anchor="middle" fill="#111111">assets</text>
-<rect x="352.0" y="460.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="352.0" y="469.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="400.0" y="489.5" font-size="13" text-anchor="middle" fill="#111111">types</text>
-<rect x="329.0" y="609.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="329.0" y="618.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="377.0" y="638.5" font-size="13" text-anchor="middle" fill="#111111">routes</text>
-<rect x="274.0" y="693.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="274.0" y="702.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="322.0" y="722.5" font-size="13" text-anchor="middle" fill="#111111">app</text>
-<rect x="211.0" y="609.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="211.0" y="618.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="259.0" y="638.5" font-size="13" text-anchor="middle" fill="#111111">tests</text>
-<rect x="93.0" y="609.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="93.0" y="618.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="141.0" y="638.5" font-size="13" text-anchor="middle" fill="#111111">database</text>
-<rect x="274.0" y="777.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="274.0" y="786.0" width="96.0" height="32.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="322.0" y="806.5" font-size="13" text-anchor="middle" fill="#111111">resources</text>
-<rect x="498.0" y="480.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="498.0" y="489.0" width="96.0" height="44.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="546.0" y="508.0" font-size="11" text-anchor="middle" fill="#111111">«framework»</text>
-<text x="546.0" y="523.0" font-size="13" text-anchor="middle" fill="#111111">Vue.js</text>
-<rect x="498.0" y="603.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="498.0" y="612.0" width="96.0" height="44.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="546.0" y="631.0" font-size="11" text-anchor="middle" fill="#111111">«biblioteca»</text>
-<text x="546.0" y="646.0" font-size="13" text-anchor="middle" fill="#111111">Axios</text>
-<rect x="498.0" y="771.0" width="30.7" height="9" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<rect x="498.0" y="780.0" width="96.0" height="44.0" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
-<text x="546.0" y="799.0" font-size="11" text-anchor="middle" fill="#111111">«framework»</text>
-<text x="546.0" y="814.0" font-size="13" text-anchor="middle" fill="#111111">Laravel</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 2.43.0 (0)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="1058pt" height="845pt"
+ viewBox="0.00 0.00 1058.00 845.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 827)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-827 1040,-827 1040,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_frame</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="8,-8 8,-801 1014,-801 1014,-8 8,-8"/>
+<text text-anchor="middle" x="63" y="-785.8" font-family="Arial" font-size="14.00">pkg Visão geral</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_sistema</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="16,-16 16,-770 885,-770 885,-16 16,-16"/>
+<text text-anchor="start" x="24" y="-755" font-family="Arial" font-weight="bold" font-size="15.00">Workinhoo</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_front</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="24,-200 24,-737 471,-737 471,-200 24,-200"/>
+<text text-anchor="start" x="32" y="-722.8" font-family="Arial" font-size="14.00">«SPA» </text>
+<text text-anchor="start" x="78" y="-722.8" font-family="Arial" font-weight="bold" font-size="14.00">workinhoo&#45;front</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_api</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="479,-24 479,-275 877,-275 877,-24 479,-24"/>
+<text text-anchor="start" x="487" y="-260.8" font-family="Arial" font-size="14.00">«API REST» </text>
+<text text-anchor="start" x="568" y="-260.8" font-family="Arial" font-weight="bold" font-size="14.00">workinhoo&#45;api</text>
+</g>
+<!-- router -->
+<g id="node1" class="node">
+<title>router</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="341,-706 245,-706 245,-710 233,-710 233,-670 341,-670 341,-706"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="233,-706 245,-706 "/>
+<text text-anchor="middle" x="287" y="-684.6" font-family="Arial" font-size="13.00">router</text>
+</g>
+<!-- views -->
+<g id="node2" class="node">
+<title>views</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="425,-625 329,-625 329,-629 317,-629 317,-589 425,-589 425,-625"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="317,-625 329,-625 "/>
+<text text-anchor="middle" x="371" y="-603.6" font-family="Arial" font-size="13.00">views</text>
+</g>
+<!-- router&#45;&gt;views -->
+<g id="edge1" class="edge">
+<title>router&#45;&gt;views</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M287,-647C291.27,-636.94 299.2,-629.48 308.54,-623.93"/>
+<polygon fill="#111111" stroke="#111111" points="316.66,-619.72 310.54,-627.46 312.67,-621.79 308.67,-623.86 308.67,-623.86 308.67,-623.86 312.67,-621.79 306.81,-620.27 316.66,-619.72 316.66,-619.72"/>
+</g>
+<!-- stores -->
+<g id="node5" class="node">
+<title>stores</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="233,-442 137,-442 137,-446 125,-446 125,-406 233,-406 233,-442"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="125,-442 137,-442 "/>
+<text text-anchor="middle" x="179" y="-420.6" font-family="Arial" font-size="13.00">stores</text>
+</g>
+<!-- router&#45;&gt;stores -->
+<g id="edge2" class="edge">
+<title>router&#45;&gt;stores</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M284.13,-669.72C283.69,-662.72 284.14,-654.73 287,-648"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M287,-647C288.38,-643.75 293.87,-523.53 294,-520"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M294,-518C294.53,-484.56 264.75,-461.07 235.36,-446.07"/>
+<polygon fill="#111111" stroke="#111111" points="227.11,-442.06 236.98,-442.35 231.16,-444.02 235.21,-445.99 235.21,-445.99 235.21,-445.99 231.16,-444.02 233.44,-449.63 227.11,-442.06 227.11,-442.06"/>
+</g>
+<!-- components -->
+<g id="node3" class="node">
+<title>components</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="432,-537 336,-537 336,-541 324,-541 324,-501 432,-501 432,-537"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="324,-537 336,-537 "/>
+<text text-anchor="middle" x="378" y="-515.6" font-family="Arial" font-size="13.00">components</text>
+</g>
+<!-- views&#45;&gt;components -->
+<g id="edge3" class="edge">
+<title>views&#45;&gt;components</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M294,-566C294.99,-552.4 303.98,-542.79 315.72,-536.01"/>
+<polygon fill="#111111" stroke="#111111" points="323.79,-531.95 317.57,-539.62 319.77,-533.98 315.75,-536 315.75,-536 315.75,-536 319.77,-533.98 313.93,-532.38 323.79,-531.95 323.79,-531.95"/>
+</g>
+<!-- composables -->
+<g id="node4" class="node">
+<title>composables</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="401,-442 305,-442 305,-446 293,-446 293,-406 401,-406 401,-442"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="293,-442 305,-442 "/>
+<text text-anchor="middle" x="347" y="-420.6" font-family="Arial" font-size="13.00">composables</text>
+</g>
+<!-- views&#45;&gt;composables -->
+<g id="edge4" class="edge">
+<title>views&#45;&gt;composables</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M294,-566C296.5,-531.74 421.96,-567.52 447,-544 458.91,-532.81 468.96,-486.79 462,-472"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M462,-471C453.72,-449.47 432.19,-437.91 409.97,-431.74"/>
+<polygon fill="#111111" stroke="#111111" points="401.11,-429.56 410.82,-427.78 405.48,-430.63 409.85,-431.71 409.85,-431.71 409.85,-431.71 405.48,-430.63 408.88,-435.64 401.11,-429.56 401.11,-429.56"/>
+</g>
+<!-- views&#45;&gt;stores -->
+<g id="edge6" class="edge">
+<title>views&#45;&gt;stores</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M294,-566C295.46,-545.61 293.25,-540.43 294,-520"/>
+</g>
+<!-- services -->
+<g id="node7" class="node">
+<title>services</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="432,-354 336,-354 336,-358 324,-358 324,-318 432,-318 432,-354"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="324,-354 336,-354 "/>
+<text text-anchor="middle" x="378" y="-332.6" font-family="Arial" font-size="13.00">services</text>
+</g>
+<!-- views&#45;&gt;services -->
+<g id="edge5" class="edge">
+<title>views&#45;&gt;services</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M462,-471C447.01,-432 478.34,-415.45 462,-377"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M462,-376C457.73,-365.94 449.8,-358.48 440.46,-352.93"/>
+<polygon fill="#111111" stroke="#111111" points="432.34,-348.72 442.19,-349.27 436.33,-350.79 440.33,-352.86 440.33,-352.86 440.33,-352.86 436.33,-350.79 438.46,-356.46 432.34,-348.72 432.34,-348.72"/>
+</g>
+<!-- utils -->
+<g id="node8" class="node">
+<title>utils</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="233,-354 137,-354 137,-358 125,-358 125,-318 233,-318 233,-354"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="125,-354 137,-354 "/>
+<text text-anchor="middle" x="179" y="-332.6" font-family="Arial" font-size="13.00">utils</text>
+</g>
+<!-- views&#45;&gt;utils -->
+<g id="edge8" class="edge">
+<title>views&#45;&gt;utils</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M64,-471C58.96,-439.32 51.87,-426.12 69,-399 80.42,-380.92 99.12,-367.61 117.88,-358.07"/>
+<polygon fill="#111111" stroke="#111111" points="126.19,-354.08 119.83,-361.63 122.13,-356.03 118.08,-357.98 118.08,-357.98 118.08,-357.98 122.13,-356.03 116.32,-354.33 126.19,-354.08 126.19,-354.08"/>
+</g>
+<!-- types -->
+<g id="node9" class="node">
+<title>types</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="238,-244 142,-244 142,-248 130,-248 130,-208 238,-208 238,-244"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="130,-244 142,-244 "/>
+<text text-anchor="middle" x="184" y="-222.6" font-family="Arial" font-size="13.00">types</text>
+</g>
+<!-- views&#45;&gt;types -->
+<g id="edge7" class="edge">
+<title>views&#45;&gt;types</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M316.74,-595.97C303.33,-590.23 292.99,-581.2 294,-567"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M294,-566C297.41,-518.32 115.71,-575.78 80,-544 55.51,-522.21 69.15,-504.37 64,-472"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M64,-471C58.11,-447.06 38.39,-449.06 33,-425"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M33,-423C24.12,-383.35 61.75,-377.57 64,-337"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M64,-335C64.37,-315.23 62.09,-310.19 64,-290.5"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M64,-288.5C66.72,-260.43 93.45,-245.16 121,-236.86"/>
+<polygon fill="#111111" stroke="#111111" points="129.94,-234.4 122.33,-240.69 125.6,-235.59 121.26,-236.79 121.26,-236.79 121.26,-236.79 125.6,-235.59 120.19,-232.88 129.94,-234.4 129.94,-234.4"/>
+</g>
+<!-- assets -->
+<g id="node10" class="node">
+<title>assets</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="375,-244 279,-244 279,-248 267,-248 267,-208 375,-208 375,-244"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="267,-244 279,-244 "/>
+<text text-anchor="middle" x="321" y="-222.6" font-family="Arial" font-size="13.00">assets</text>
+</g>
+<!-- views&#45;&gt;assets -->
+<g id="edge9" class="edge">
+<title>views&#45;&gt;assets</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M462,-376C451.59,-351.49 462.02,-339.99 447,-318 426.36,-287.78 392.23,-264.04 364.69,-248.4"/>
+<polygon fill="#111111" stroke="#111111" points="356.75,-244 366.59,-244.82 360.69,-246.18 364.63,-248.36 364.63,-248.36 364.63,-248.36 360.69,-246.18 362.67,-251.9 356.75,-244 356.75,-244"/>
+</g>
+<!-- vue -->
+<g id="node16" class="node">
+<title>vue</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="1001,-544 905,-544 905,-548 893,-548 893,-494 1001,-494 1001,-544"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="893,-544 905,-544 "/>
+<text text-anchor="start" x="908" y="-522.6" font-family="Arial" font-size="13.00">«framework»</text>
+<text text-anchor="start" x="928.5" y="-508.6" font-family="Arial" font-size="13.00">Vue.js</text>
+</g>
+<!-- views&#45;&gt;vue -->
+<g id="edge34" class="edge">
+<title>views&#45;&gt;vue</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M471,-545.52C607.85,-536.01 789.39,-527.18 883.83,-522.83"/>
+<polygon fill="#111111" stroke="#111111" points="892.83,-522.42 884.03,-526.88 888.34,-522.62 883.84,-522.83 883.84,-522.83 883.84,-522.83 888.34,-522.62 883.65,-518.78 892.83,-522.42 892.83,-522.42"/>
+</g>
+<!-- components&#45;&gt;composables -->
+<g id="edge10" class="edge">
+<title>components&#45;&gt;composables</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M347,-471C342.81,-465.5 341.45,-458.45 341.49,-451.54"/>
+<polygon fill="#111111" stroke="#111111" points="342.28,-442.35 345.55,-451.66 341.9,-446.83 341.51,-451.31 341.51,-451.31 341.51,-451.31 341.9,-446.83 337.48,-450.97 342.28,-442.35 342.28,-442.35"/>
+</g>
+<!-- components&#45;&gt;stores -->
+<g id="edge12" class="edge">
+<title>components&#45;&gt;stores</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M366.98,-500.63C361.25,-491.87 354,-481.19 347,-472"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M347,-471C321.52,-437.56 295.52,-460.23 255,-449 250.17,-447.66 245.18,-446.22 240.17,-444.73"/>
+<polygon fill="#111111" stroke="#111111" points="231.18,-442.02 240.97,-440.74 235.49,-443.32 239.8,-444.62 239.8,-444.62 239.8,-444.62 235.49,-443.32 238.63,-448.5 231.18,-442.02 231.18,-442.02"/>
+</g>
+<!-- components&#45;&gt;services -->
+<g id="edge11" class="edge">
+<title>components&#45;&gt;services</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M347,-471C327.49,-445.4 397.01,-474.99 416,-449 435.35,-422.52 415.76,-385.49 398.29,-361.38"/>
+<polygon fill="#111111" stroke="#111111" points="392.75,-354.03 401.4,-358.77 395.46,-357.62 398.17,-361.21 398.17,-361.21 398.17,-361.21 395.46,-357.62 394.94,-363.65 392.75,-354.03 392.75,-354.03"/>
+</g>
+<!-- components&#45;&gt;utils -->
+<g id="edge14" class="edge">
+<title>components&#45;&gt;utils</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M347,-471C327.35,-446.04 300.38,-472.49 279,-449 256.94,-424.75 275.82,-407.17 263,-377"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M263,-376C258,-366.97 250.23,-360.02 241.38,-354.66"/>
+<polygon fill="#111111" stroke="#111111" points="233.38,-350.36 243.23,-351.06 237.35,-352.49 241.31,-354.62 241.31,-354.62 241.31,-354.62 237.35,-352.49 239.39,-358.19 233.38,-350.36 233.38,-350.36"/>
+</g>
+<!-- components&#45;&gt;types -->
+<g id="edge13" class="edge">
+<title>components&#45;&gt;types</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M263,-376C254.61,-360.83 264.11,-354.3 263,-337"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M263,-335C261.77,-315.93 229.49,-276.76 206.58,-251.21"/>
+<polygon fill="#111111" stroke="#111111" points="200.4,-244.39 209.44,-248.34 203.42,-247.72 206.44,-251.06 206.44,-251.06 206.44,-251.06 203.42,-247.72 203.44,-253.78 200.4,-244.39 200.4,-244.39"/>
+</g>
+<!-- components&#45;&gt;assets -->
+<g id="edge15" class="edge">
+<title>components&#45;&gt;assets</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M263,-335C259.48,-303.4 279.82,-271.91 297.37,-251.15"/>
+<polygon fill="#111111" stroke="#111111" points="303.42,-244.28 300.51,-253.71 300.44,-247.65 297.47,-251.03 297.47,-251.03 297.47,-251.03 300.44,-247.65 294.43,-248.36 303.42,-244.28 303.42,-244.28"/>
+</g>
+<!-- leaflet -->
+<g id="node18" class="node">
+<title>leaflet</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="1001,-449 905,-449 905,-453 893,-453 893,-399 1001,-399 1001,-449"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="893,-449 905,-449 "/>
+<text text-anchor="start" x="910.5" y="-427.6" font-family="Arial" font-size="13.00">«biblioteca»</text>
+<text text-anchor="start" x="926.5" y="-413.6" font-family="Arial" font-size="13.00">Leaflet</text>
+</g>
+<!-- components&#45;&gt;leaflet -->
+<g id="edge36" class="edge">
+<title>components&#45;&gt;leaflet</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M415.26,-500.93C422.06,-498.3 429.16,-495.84 436,-494 593.63,-451.51 786,-434.54 883.62,-428.3"/>
+<polygon fill="#111111" stroke="#111111" points="892.76,-427.72 884.03,-432.33 888.27,-428.01 883.78,-428.29 883.78,-428.29 883.78,-428.29 888.27,-428.01 883.53,-424.24 892.76,-427.72 892.76,-427.72"/>
+</g>
+<!-- composables&#45;&gt;stores -->
+<g id="edge17" class="edge">
+<title>composables&#45;&gt;stores</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M292.74,-424C275.98,-424 259.21,-424 242.45,-424"/>
+<polygon fill="#111111" stroke="#111111" points="233.14,-424 242.14,-419.95 237.64,-424 242.14,-424 242.14,-424 242.14,-424 237.64,-424 242.14,-428.05 233.14,-424 233.14,-424"/>
+</g>
+<!-- composables&#45;&gt;services -->
+<g id="edge16" class="edge">
+<title>composables&#45;&gt;services</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M294,-376C290.04,-369.47 300.57,-362.43 315.38,-356.14"/>
+<polygon fill="#111111" stroke="#111111" points="323.99,-352.73 317.11,-359.81 319.8,-354.39 315.62,-356.05 315.62,-356.05 315.62,-356.05 319.8,-354.39 314.13,-352.28 323.99,-352.73 323.99,-352.73"/>
+</g>
+<!-- composables&#45;&gt;utils -->
+<g id="edge19" class="edge">
+<title>composables&#45;&gt;utils</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M321.18,-405.94C311.32,-398.2 300.82,-388.25 294,-377"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M294,-376C287.94,-366.01 265.57,-357.36 242.15,-350.76"/>
+<polygon fill="#111111" stroke="#111111" points="233.16,-348.33 242.9,-346.77 237.5,-349.51 241.84,-350.68 241.84,-350.68 241.84,-350.68 237.5,-349.51 240.79,-354.59 233.16,-348.33 233.16,-348.33"/>
+</g>
+<!-- composables&#45;&gt;types -->
+<g id="edge18" class="edge">
+<title>composables&#45;&gt;types</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M294,-376C279.63,-352.29 283.29,-342.86 271,-318 262.96,-301.74 261.74,-296.83 250,-283 239.69,-270.86 226.6,-259.17 214.81,-249.64"/>
+<polygon fill="#111111" stroke="#111111" points="207.66,-244 217.24,-246.4 211.2,-246.79 214.73,-249.58 214.73,-249.58 214.73,-249.58 211.2,-246.79 212.22,-252.76 207.66,-244 207.66,-244"/>
+</g>
+<!-- stores&#45;&gt;services -->
+<g id="edge20" class="edge">
+<title>stores&#45;&gt;services</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M203.13,-405.94C217.66,-396.22 236.81,-384.35 255,-376 273.98,-367.29 295.45,-359.75 315.07,-353.68"/>
+<polygon fill="#111111" stroke="#111111" points="323.94,-351 316.5,-357.48 319.64,-352.3 315.33,-353.6 315.33,-353.6 315.33,-353.6 319.64,-352.3 314.16,-349.73 323.94,-351 323.94,-351"/>
+</g>
+<!-- stores&#45;&gt;types -->
+<g id="edge21" class="edge">
+<title>stores&#45;&gt;types</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M124.98,-406.62C92.98,-393.27 59.47,-370.98 64,-337"/>
+</g>
+<!-- mocks -->
+<g id="node6" class="node">
+<title>mocks</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="202,-537 106,-537 106,-541 94,-541 94,-501 202,-501 202,-537"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="94,-537 106,-537 "/>
+<text text-anchor="middle" x="148" y="-515.6" font-family="Arial" font-size="13.00">mocks</text>
+</g>
+<!-- mocks&#45;&gt;utils -->
+<g id="edge27" class="edge">
+<title>mocks&#45;&gt;utils</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M179,-376C179.52,-371.88 179.79,-367.5 179.91,-363.22"/>
+<polygon fill="#111111" stroke="#111111" points="179.93,-354.14 183.96,-363.16 179.92,-358.64 179.91,-363.14 179.91,-363.14 179.91,-363.14 179.92,-358.64 175.86,-363.13 179.93,-354.14 179.93,-354.14"/>
+</g>
+<!-- mocks&#45;&gt;types -->
+<g id="edge26" class="edge">
+<title>mocks&#45;&gt;types</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M104.59,-500.96C91.83,-493.88 79.13,-484.36 71,-472"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M71,-471C56.42,-448.85 38.8,-450.88 33,-425"/>
+</g>
+<!-- mocks&#45;&gt;assets -->
+<g id="edge28" class="edge">
+<title>mocks&#45;&gt;assets</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M71,-471C60.94,-455.71 96.86,-410.63 111,-399 135.53,-378.82 175,-408.51 179,-377"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M179,-376C183.24,-344.52 129.69,-379.69 111,-354 101.59,-341.06 101.47,-330.86 111,-318 120.81,-304.75 238.17,-282.19 253,-275 267.08,-268.17 281.41,-258.54 293.27,-249.68"/>
+<polygon fill="#111111" stroke="#111111" points="300.67,-244.02 295.99,-252.7 297.1,-246.75 293.53,-249.49 293.53,-249.49 293.53,-249.49 297.1,-246.75 291.07,-246.27 300.67,-244.02 300.67,-244.02"/>
+</g>
+<!-- services&#45;&gt;utils -->
+<g id="edge23" class="edge">
+<title>services&#45;&gt;utils</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M323.92,-336C296.7,-336 269.48,-336 242.26,-336"/>
+<polygon fill="#111111" stroke="#111111" points="233.03,-336 242.03,-331.95 237.53,-336 242.03,-336 242.03,-336 242.03,-336 237.53,-336 242.03,-340.05 233.03,-336 233.03,-336"/>
+</g>
+<!-- services&#45;&gt;types -->
+<g id="edge22" class="edge">
+<title>services&#45;&gt;types</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M338.32,-317.92C313.32,-306.69 280.66,-291.12 253,-275 239.87,-267.35 225.99,-257.97 214.16,-249.55"/>
+<polygon fill="#111111" stroke="#111111" points="206.71,-244.17 216.38,-246.15 210.36,-246.8 214.01,-249.44 214.01,-249.44 214.01,-249.44 210.36,-246.8 211.64,-252.72 206.71,-244.17 206.71,-244.17"/>
+</g>
+<!-- routes -->
+<g id="node11" class="node">
+<title>routes</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="869,-244 773,-244 773,-248 761,-248 761,-208 869,-208 869,-244"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="761,-244 773,-244 "/>
+<text text-anchor="middle" x="815" y="-222.6" font-family="Arial" font-size="13.00">routes</text>
+</g>
+<!-- services&#45;&gt;routes -->
+<g id="edge29" class="edge">
+<title>services&#45;&gt;routes</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M430.18,-317.9C469.3,-305.88 524.42,-290.63 574,-283 612.04,-277.14 710.6,-287.49 747,-275 762.62,-269.64 777.85,-259.5 789.92,-249.92"/>
+<polygon fill="#111111" stroke="#111111" points="797,-244.07 792.64,-252.92 793.53,-246.93 790.06,-249.8 790.06,-249.8 790.06,-249.8 793.53,-246.93 787.48,-246.68 797,-244.07 797,-244.07"/>
+<text text-anchor="middle" x="615" y="-286.4" font-family="Arial" font-size="12.00">«HTTP/JSON»</text>
+</g>
+<!-- axios -->
+<g id="node17" class="node">
+<title>axios</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="1006,-251 910,-251 910,-255 898,-255 898,-201 1006,-201 1006,-251"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="898,-251 910,-251 "/>
+<text text-anchor="start" x="915.5" y="-229.6" font-family="Arial" font-size="13.00">«biblioteca»</text>
+<text text-anchor="start" x="935" y="-215.6" font-family="Arial" font-size="13.00">Axios</text>
+</g>
+<!-- services&#45;&gt;axios -->
+<g id="edge35" class="edge">
+<title>services&#45;&gt;axios</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M432.42,-331.93C545.56,-325.01 802.44,-306.29 884,-275 895.5,-270.59 906.89,-263.79 916.96,-256.68"/>
+<polygon fill="#111111" stroke="#111111" points="924.38,-251.22 919.53,-259.82 920.75,-253.89 917.13,-256.56 917.13,-256.56 917.13,-256.56 920.75,-253.89 914.73,-253.29 924.38,-251.22 924.38,-251.22"/>
+</g>
+<!-- utils&#45;&gt;types -->
+<g id="edge24" class="edge">
+<title>utils&#45;&gt;types</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M124.69,-333.89C93.58,-330.15 61.2,-319.37 64,-290.5"/>
+</g>
+<!-- utils&#45;&gt;assets -->
+<g id="edge25" class="edge">
+<title>utils&#45;&gt;assets</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M201.5,-317.89C225.8,-299.4 264.63,-269.87 291.4,-249.51"/>
+<polygon fill="#111111" stroke="#111111" points="298.6,-244.03 293.89,-252.7 295.02,-246.76 291.44,-249.48 291.44,-249.48 291.44,-249.48 295.02,-246.76 288.99,-246.26 298.6,-244.03 298.6,-244.03"/>
+</g>
+<!-- app -->
+<g id="node14" class="node">
+<title>app</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="833,-156 737,-156 737,-160 725,-160 725,-120 833,-120 833,-156"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="725,-156 737,-156 "/>
+<text text-anchor="middle" x="779" y="-134.6" font-family="Arial" font-size="13.00">app</text>
+</g>
+<!-- routes&#45;&gt;app -->
+<g id="edge30" class="edge">
+<title>routes&#45;&gt;app</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M767.76,-207.94C738.75,-196.83 708.01,-183.58 713,-179"/>
+</g>
+<!-- database -->
+<g id="node12" class="node">
+<title>database</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="732,-244 636,-244 636,-248 624,-248 624,-208 732,-208 732,-244"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="624,-244 636,-244 "/>
+<text text-anchor="middle" x="678" y="-222.6" font-family="Arial" font-size="13.00">database</text>
+</g>
+<!-- database&#45;&gt;app -->
+<g id="edge31" class="edge">
+<title>database&#45;&gt;app</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M689.01,-207.64C695.34,-198.47 703.84,-187.42 713,-179"/>
+</g>
+<!-- tests -->
+<g id="node13" class="node">
+<title>tests</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="595,-244 499,-244 499,-248 487,-248 487,-208 595,-208 595,-244"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="487,-244 499,-244 "/>
+<text text-anchor="middle" x="541" y="-222.6" font-family="Arial" font-size="13.00">tests</text>
+</g>
+<!-- tests&#45;&gt;app -->
+<g id="edge32" class="edge">
+<title>tests&#45;&gt;app</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M585.23,-207.89C593.4,-205.04 601.91,-202.28 610,-200 654.97,-187.34 678.6,-210.61 713,-179"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M713,-178C719.91,-171.65 728.01,-165.85 736.14,-160.76"/>
+<polygon fill="#111111" stroke="#111111" points="743.89,-156.11 738.25,-164.21 740.03,-158.43 736.17,-160.74 736.17,-160.74 736.17,-160.74 740.03,-158.43 734.09,-157.27 743.89,-156.11 743.89,-156.11"/>
+</g>
+<!-- resources -->
+<g id="node15" class="node">
+<title>resources</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="864,-68 768,-68 768,-72 756,-72 756,-32 864,-32 864,-68"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="756,-68 768,-68 "/>
+<text text-anchor="middle" x="810" y="-46.6" font-family="Arial" font-size="13.00">resources</text>
+</g>
+<!-- app&#45;&gt;resources -->
+<g id="edge33" class="edge">
+<title>app&#45;&gt;resources</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M809.34,-119.91C819.29,-113.64 830.06,-106.09 839,-98"/>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M839,-97C845.75,-90.89 843.3,-82.85 837.62,-75.21"/>
+<polygon fill="#111111" stroke="#111111" points="831.66,-68.37 840.63,-72.5 834.62,-71.76 837.57,-75.16 837.57,-75.16 837.57,-75.16 834.62,-71.76 834.52,-77.81 831.66,-68.37 831.66,-68.37"/>
+</g>
+<!-- laravel -->
+<g id="node19" class="node">
+<title>laravel</title>
+<polygon fill="white" stroke="#111111" stroke-width="1.2" points="1001,-75 905,-75 905,-79 893,-79 893,-25 1001,-25 1001,-75"/>
+<polyline fill="none" stroke="#111111" stroke-width="1.2" points="893,-75 905,-75 "/>
+<text text-anchor="start" x="908" y="-53.6" font-family="Arial" font-size="13.00">«framework»</text>
+<text text-anchor="start" x="924.5" y="-39.6" font-family="Arial" font-size="13.00">Laravel</text>
+</g>
+<!-- app&#45;&gt;laravel -->
+<g id="edge37" class="edge">
+<title>app&#45;&gt;laravel</title>
+<path fill="none" stroke="#111111" stroke-dasharray="5,2" d="M877,-78.78C879.51,-77.73 882.06,-76.66 884.65,-75.6"/>
+<polygon fill="#111111" stroke="#111111" points="892.99,-72.19 886.2,-79.34 888.83,-73.89 884.66,-75.59 884.66,-75.59 884.66,-75.59 888.83,-73.89 883.13,-71.84 892.99,-72.19 892.99,-72.19"/>
+</g>
+</g>
 </svg>

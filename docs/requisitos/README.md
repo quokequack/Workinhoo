@@ -58,19 +58,20 @@ Os nomes seguem as raias do [diagrama de atividades](../diagramas/atividade/READ
 
 ## 4. Requisitos funcionais
 
-A coluna UC indica os casos de uso do catálogo da equipe ([Discussion #20](https://github.com/quokequack/Workinhoo/discussions/20)) ligados a cada requisito. Os critérios para validar cada requisito estão na seção 4.7.
+A situação de cada requisito foi conferida no código da branch `main` da API e do front-end em 16/12/2026. A coluna UC indica os casos de uso do catálogo da equipe ([Discussion #20](https://github.com/quokequack/Workinhoo/discussions/20)) ligados a cada requisito. Os critérios para validar cada requisito estão na seção 4.7.
 
 ### 4.1 Conta e acesso
 
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
-| RF01 | Cadastrar-se informando nome, e-mail, telefone, senha e foto de perfil. | Visitante | Alta | Implementado | UC01 | `POST /api/signup`; `CadastrarView` (passo 1) |
-| RF02 | Cadastrar-se também como prestador (passo 2): descrição, Instagram (opcional), cidade, especialidades, bairros atendidos ou cidade toda e localização-base (opcional). | Visitante | Alta | Implementado | UC03 | `POST /api/signup` (bloco `prestador`); `EtapaServicos` |
-| RF03 | Passar a prestar serviços depois do cadastro, por um botão no cabeçalho que leva ao passo 2. | Contratador | Média | Planejado | UC04 | Não há endpoint para tornar prestador um usuário existente |
+| RF01 | Cadastrar-se informando nome, e-mail, telefone, senha e foto de perfil. | Visitante | Alta | Implementado | UC01 | `POST /api/signup`; `CadastrarView` (etapa 1) |
+| RF02 | Cadastrar-se também como prestador (passo 2): descrição, Instagram (opcional), cidade, especialidades, bairros atendidos ou cidade toda e localização-base (opcional). | Visitante | Alta | Implementado | UC03 | `POST /api/signup` (bloco `prestador`); `EtapaServicos` e `ModalLocalizacaoMapa` |
+| RF03 | Passar a prestar serviços depois do cadastro, por um botão no cabeçalho que leva ao passo 2. | Contratador | Média | Implementado | UC04 | `POST /api/prestadores` (`TornaPrestadorController`); `TornarPrestadorView` |
 | RF04 | Entrar com e-mail e senha e manter a sessão. | Visitante | Alta | Implementado | UC02 | `POST /api/auth/login`, `GET /api/auth/me`; `EntrarView`, store `auth` |
-| RF05 | Sair da conta. | Contratador, Prestador | Alta | Implementado | Fora do catálogo | `POST /api/auth/logout`; opção "Sair" do `CabecalhoLogado` |
+| RF05 | Sair da conta. | Contratador, Prestador | Alta | Implementado | Fora do catálogo | `POST /api/auth/logout`; opção "Sair" do menu da área logada |
 | RF06 | Recuperar a senha por código enviado ao e-mail. | Visitante | Alta | Implementado | Fora do catálogo | `/recuperar-senha/*`; `RecuperarSenhaView` |
-| RF07 | Confirmar o e-mail por código. | Visitante | Média | Parcial | Fora do catálogo | `POST /api/auth/email/verificacao` e `/verificar`; sem integração no front e sem exigência no login |
+| RF07 | Confirmar o e-mail por código. | Contratador, Prestador | Média | Implementado | Fora do catálogo | `POST /api/auth/email/verificacao` e `/verificar`; seção de e-mail da `ConfiguracoesView`. O login não exige o e-mail confirmado |
+| RF35 | Gerenciar a própria conta: alterar nome, telefone, e-mail, foto e senha e excluir a conta. | Contratador, Prestador | Média | Implementado | Fora do catálogo | Rotas de `/api/perfil` (`PerfilController`); `ConfiguracoesView` |
 
 ### 4.2 Localização
 
@@ -82,22 +83,22 @@ A coluna UC indica os casos de uso do catálogo da equipe ([Discussion #20](http
 
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
-| RF09 | Consultar o perfil público do prestador: sobre, especialidades, área atendida, portfólio e avaliações. | Contratador | Alta | Parcial | UC22 | Rota `/prestadores/:id` com dados fictícios; a API só expõe o portfólio |
-| RF10 | Listar e visualizar os itens do portfólio de um prestador. | Contratador | Média | Parcial | UC23 | `GET /api/prestadores/{prestador}/portfolios` e `GET /api/portfolios/{portfolio}`; `AbaPortfolio` com dados fictícios |
-| RF11 | Gerenciar o próprio portfólio: adicionar item (descrição e foto ou vídeo), editar a descrição, trocar ou remover a mídia e excluir o item. | Prestador | Média | Parcial | UC14 a UC16 | Endpoints `portfolios` com autenticação e política de acesso; sem tela de gestão no front |
-| RF12 | Editar os dados do próprio perfil: descrição, Instagram, especialidades, bairros e localização-base. | Prestador | Média | Planejado | UC05, UC06, UC09 | Não há endpoint de edição |
-| RF13 | Definir categorias dentro de cada especialidade, cada uma com preço próprio (ex.: tatuagem com flash e blackwork). | Prestador | Baixa | Planejado | UC07, UC08 | Escopo do projeto (wiki) |
-| RF14 | Informar preços de referência (hora, diária, quinzena, mês), serviços extras e formas de pagamento aceitas, apenas como informação. | Prestador | Baixa | Planejado | UC10, UC11, UC13 | Escopo do projeto (wiki) |
-| RF15 | Ser direcionado ao próprio perfil após o login. | Prestador | Média | Parcial | UC02 | Rota `/perfil` com telas iniciais; o login redireciona para `/inicio` |
+| RF09 | Consultar o perfil público do prestador: sobre, especialidades, área atendida, portfólio e avaliações. | Contratador | Alta | Implementado | UC22 | `GET /api/prestadores/{prestador}` (`PerfilPrestadorResource`); `PrestadorView` com as abas Sobre, Portfólio e Avaliações |
+| RF10 | Listar e visualizar os itens do portfólio de um prestador. | Contratador | Média | Implementado | UC23 | `GET /api/prestadores/{prestador}/portfolios`; `AbaPortfolio` e `ModalImagemPortfolio` |
+| RF11 | Gerenciar o próprio portfólio: adicionar item (descrição e foto ou vídeo), editar a descrição, trocar ou remover a mídia e excluir o item. | Prestador | Média | Implementado | UC14 a UC16 | Rotas de `portfolios` com autenticação e `PortfolioPolicy`; `GerenciarPortfolio` e `ModalItemPortfolio` em `/perfil` |
+| RF12 | Editar os dados do próprio perfil: descrição, Instagram, especialidades, bairros e localização-base. | Prestador | Média | Implementado | UC05, UC06, UC09 | `PUT /api/perfil/prestador`; `FormPerfilProfissional` em `/perfil` |
+| RF13 | Definir categorias dentro de cada especialidade, cada uma com preço próprio (ex.: tatuagem com flash e blackwork). | Prestador | Baixa | Implementado | UC07, UC08 | `PUT /api/perfil/prestador/servicos` (`servicos` e `preco_base` em `prestador_especialidades`); `GerenciarServicos` |
+| RF14 | Informar preços de referência (hora, diária, quinzena, mês), serviços extras e formas de pagamento aceitas, apenas como informação. | Prestador | Baixa | Implementado | UC10, UC11, UC13 | Colunas `precos_referencia`, `extras` e `formas_pagamento` de `prestadores`; `GerenciarServicos` e `AbaSobre` |
+| RF15 | Ser direcionado ao próprio perfil após o login. | Prestador | Média | Parcial | UC02 | O login leva a `/inicio`, que mostra ao prestador a sua tela inicial (`InicioPrestadorView`); o perfil fica em `/perfil` |
 
 ### 4.4 Busca e descoberta
 
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
-| RF16 | Navegar por categorias de serviço (especialidades). | Contratador | Média | Parcial | Fora do catálogo | `GET /api/especialidades`; a home logada usa categorias fixas no front |
-| RF17 | Buscar prestadores por serviço e por CEP, bairro ou cidade. | Contratador | Alta | Planejado | UC18, UC19, UC40 | Não há endpoint de busca |
-| RF18 | Buscar prestadores "perto de mim": identificar o bairro do usuário pelo GPS (centroide mais próximo, fórmula de Haversine) e listar quem atende o bairro ou a cidade toda, ordenados pela distância da localização-base. | Contratador | Alta | Planejado | UC20, UC24, UC39 | Modelo descrito na wiki (Modelo de localização); dados de bairros já existem |
-| RF19 | Exibir o Top 10 de prestadores por serviço, com base nas avaliações. | Contratador | Média | Planejado | UC21, UC37 | Escopo do projeto (wiki); a home logada mostra destaques fictícios |
+| RF16 | Navegar por categorias de serviço (especialidades). | Contratador | Média | Implementado | Fora do catálogo | `GET /api/categorias-servicos`; `CategoriasView` e `CategoriaView` |
+| RF17 | Buscar prestadores por serviço e por CEP, bairro ou cidade. | Contratador | Alta | Parcial | UC18, UC19, UC40 | `GET /api/prestadores` aceita serviço, cidade, bairro e CEP (`ViaCepClient`); a `BuscarView` ainda não tem campo de CEP |
+| RF18 | Buscar prestadores "perto de mim": identificar o bairro do usuário pelo GPS (centroide mais próximo, fórmula de Haversine) e listar quem atende o bairro ou a cidade toda, ordenados pela distância da localização-base. | Contratador | Alta | Implementado | UC20, UC24, UC39 | `GET /api/bairros/proximo` e `GET /api/prestadores` com latitude e longitude (`BuscaPrestadores`, ordenação por `distancia_km`); botão de localização da `BuscarView` |
+| RF19 | Exibir o Top 10 de prestadores por serviço, com base nas avaliações. | Contratador | Média | Implementado | UC21, UC37 | `GET /api/prestadores/top-10` e `GET /api/prestadores/destaques`; ranking da `BuscarView` e destaques da tela inicial |
 
 ### 4.5 Orçamento e contratação
 
@@ -105,24 +106,26 @@ Esta seção corresponde ao "simulador de orçamento" e ao fechamento do serviç
 
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
-| RF20 | Solicitar orçamento a um prestador, informando a especialidade, a descrição do trabalho, o local e a faixa de horário. | Contratador | Alta | Parcial | UC25 | `POST /api/orcamentos/nova-solicitacao` (hoje guarda só especialidade e descrição); `ModalSolicitarOrcamento` sem integração com a API |
-| RF21 | Notificar o prestador por e-mail quando receber uma solicitação. | Sistema | Alta | Implementado | UC25 | `NovaSolicitacaoOrcamentoEvent`; e-mail em fila |
-| RF22 | Responder à solicitação com valor (maior que zero) e observação opcional. | Prestador | Alta | Parcial | UC26 | `POST /api/orcamentos/nova-resposta`; sem tela no front |
-| RF23 | Notificar o contratador por e-mail quando houver resposta. | Sistema | Alta | Implementado | UC26 | `RespostaSolicitacaoOrcamentoEvent`; e-mail em fila |
-| RF24 | Aceitar ou recusar o orçamento recebido. | Contratador | Alta | Parcial | UC27, UC29 | `POST /api/orcamentos/aceitar/{id}` e `PUT /api/orcamentos/recusar/{id}`; sem tela no front |
-| RF25 | Registrar um acordo entre as partes quando o orçamento é aceito. | Sistema | Alta | Implementado | UC27, UC33 | `OrcamentoService` (transação); tabela `acordos` |
-| RF26 | Encaminhar o contratador ao WhatsApp do prestador com o resumo do orçamento aceito. | Sistema | Alta | Parcial | UC28, UC41 | `GET /api/orcamentos/redirect/{id}`; a mensagem é fixa ("Olá!"), sem o resumo |
-| RF27 | Acompanhar as próprias solicitações e acordos com o status de cada um. | Contratador, Prestador | Média | Parcial | Fora do catálogo | Ação `ExibeAcordosPorUsuario` sem rota; a home logada usa dados fictícios |
-| RF28 | Marcar o serviço como finalizado. | Prestador | Alta | Parcial | UC30 | Campo `acordos.finalizado`; sem rota |
-| RF29 | Gerar automaticamente o recibo ao finalizar, com partes envolvidas, serviço, valor acordado e data de conclusão, e disponibilizá-lo ao contratador. | Sistema | Média | Parcial | UC31, UC32 | Tabela `recibos` (`data_servico`); sem geração nem rota; formato a definir |
+| RF20 | Solicitar orçamento a um prestador, informando a especialidade, a descrição do trabalho, o local e a faixa de horário. | Contratador | Alta | Implementado | UC25 | `POST /api/orcamentos/nova-solicitacao` (`IntegracaoOrcamentoController@criar`), com local, faixas de horário e anexos; `ModalSolicitarOrcamento`, que aceita até 4 fotos |
+| RF21 | Notificar o prestador por e-mail quando receber uma solicitação. | Sistema | Alta | Implementado | UC25 | `NovaSolicitacaoOrcamentoEvent` (e-mail em fila) e notificação `nova-solicitacao` (`SolicitacaoObserver`) |
+| RF22 | Responder à solicitação com valor (maior que zero) e observação opcional. | Prestador | Alta | Implementado | UC26 | `POST /api/orcamentos/nova-resposta` (`IntegracaoOrcamentoController@responder`); `ModalResponderSolicitacao` |
+| RF23 | Notificar o contratador por e-mail quando houver resposta. | Sistema | Alta | Implementado | UC26 | `RespostaSolicitacaoOrcamentoEvent` (e-mail em fila) e notificação `orcamento-recebido` |
+| RF24 | Aceitar ou recusar o orçamento recebido. | Contratador | Alta | Implementado | UC27, UC29 | `POST /api/orcamentos/aceitar/{id}` e `PUT /api/orcamentos/recusar/{id}`; botões da `SolicitacaoView` |
+| RF25 | Registrar um acordo entre as partes quando o orçamento é aceito. | Sistema | Alta | Implementado | UC27, UC33 | `IntegracaoOrcamentoController@aceitar` (transação com `lockForUpdate`); tabela `acordos` |
+| RF26 | Encaminhar o contratador ao WhatsApp do prestador com o resumo do orçamento aceito. | Sistema | Alta | Parcial | UC28, UC41 | `GET /api/orcamentos/redirect/{id}`; o link `wa.me` leva a descrição do serviço, mas não o valor nem as condições do orçamento |
+| RF27 | Acompanhar as próprias solicitações e acordos com o status de cada um. | Contratador, Prestador | Média | Implementado | Fora do catálogo | `GET /api/orcamentos` (filtro `papel`) e `StatusSolicitacao`; `SolicitacoesView` e `CartaoSolicitacao` |
+| RF28 | Marcar o serviço como finalizado. | Prestador | Alta | Implementado | UC30 | `POST /api/orcamentos/finalizar/{id}`; botão da `SolicitacaoView` |
+| RF29 | Gerar automaticamente o recibo ao finalizar, com partes envolvidas, serviço, valor acordado e data de conclusão, e disponibilizá-lo ao contratador. | Sistema | Média | Implementado | UC31, UC32 | Recibo criado ao finalizar (tabela `recibos`); `GET /api/recibos/{recibo}`; `ReciboView` |
+| RF33 | Cancelar uma solicitação de orçamento enquanto ela não foi aceita nem recusada. | Contratador | Média | Implementado | Fora do catálogo | `PUT /api/orcamentos/cancelar/{id}`; botão da `SolicitacaoView`; notificação `solicitacao-cancelada` |
 
-### 4.6 Avaliações
+### 4.6 Avaliações e notificações
 
 | ID | Requisito | Ator | Prior. | Situação | UC | Referência atual |
 |---|---|---|---|---|---|---|
-| RF30 | Avaliar mutuamente contratador e prestador após a finalização do serviço, com nota e comentário. | Contratador, Prestador | Média | Planejado | UC34, UC35 | Telas `ModalAvaliarPrestador` e `AbaAvaliacoes`, sem API |
-| RF31 | Exibir as avaliações e a nota média no perfil do prestador. | Contratador | Média | Planejado | UC38 | `AbaAvaliacoes` com dados fictícios |
-| RF32 | Registrar as interações e lembrar as partes de avaliar após o serviço. | Sistema | Baixa | Planejado | UC36, UC43 | Escopo do projeto (wiki) |
+| RF30 | Avaliar mutuamente contratador e prestador após a finalização do serviço, com nota e comentário. | Contratador, Prestador | Média | Implementado | UC34, UC35 | `POST /api/avaliacoes` (`CriaAvaliacao`), com nota, texto e etiquetas; `ModalAvaliarPrestador` |
+| RF31 | Exibir as avaliações e a nota média no perfil do prestador. | Contratador | Média | Implementado | UC38 | `PerfilPrestadorResource` (média e quantidade); `AbaAvaliacoes` e `ResumoAvaliacoes` |
+| RF32 | Registrar as interações e lembrar as partes de avaliar após o serviço. | Sistema | Baixa | Implementado | UC36, UC43 | Notificações `servico-concluido` e `avaliar` (`AcordoObserver`, `NotificacoesService`); `GET /api/prestadores/{prestador}/avaliacao-pendente` |
+| RF34 | Receber notificações no sistema sobre solicitações, respostas, decisões, conclusão do serviço e avaliações, e marcá-las como lidas. | Contratador, Prestador | Média | Implementado | Fora do catálogo | `GET /api/notificacoes` e `PUT /api/notificacoes/lidas`; `SinoNotificacoes` |
 
 ### 4.7 Como validar os requisitos funcionais
 
@@ -132,11 +135,11 @@ Critério de aceitação de cada requisito funcional, como na coluna "Como valid
 |---|---|
 | RF01 | Cadastrar um usuário com dados válidos e conferir o registro e o login; repetir com e-mail já cadastrado e com foto em formato inválido e conferir a rejeição. |
 | RF02 | Cadastrar um prestador com especialidades e bairros e conferir os vínculos gravados; repetir sem especialidade e sem bairro (e sem "cidade toda") e conferir a rejeição. |
-| RF03 | Com um usuário comum logado, usar o botão do cabeçalho, preencher o passo 2 e conferir que a conta passa a ser de prestador. |
+| RF03 | Com um contratador logado, abrir "Tornar-se prestador", preencher os dados profissionais e conferir que a conta passa a ser de prestador. |
 | RF04 | Entrar com credenciais válidas e conferir a sessão em `GET /api/auth/me`; com senha errada, conferir a recusa. |
 | RF05 | Sair da conta e conferir que `GET /api/auth/me` passa a responder 401. |
 | RF06 | Pedir o código, informar o código recebido e trocar a senha; conferir o login com a nova senha e a recusa de código inválido ou expirado. |
-| RF07 | Pedir o código de confirmação, informá-lo e conferir o preenchimento de `email_verified_at`; com código inválido, conferir a recusa. |
+| RF07 | Na tela de configurações, pedir o código de confirmação, informá-lo e conferir o preenchimento de `email_verified_at`; com código inválido, conferir a recusa. |
 | RF08 | Escolher uma cidade de AL e conferir que a lista traz só os bairros ativos dessa cidade. |
 | RF09 | Abrir o perfil de um prestador e conferir que sobre, especialidades, área atendida, portfólio e avaliações vêm da API e batem com o cadastro. |
 | RF10 | Listar o portfólio de um prestador e abrir um item, conferindo mídia e descrição. |
@@ -144,8 +147,8 @@ Critério de aceitação de cada requisito funcional, como na coluna "Como valid
 | RF12 | Editar descrição, Instagram, especialidades, bairros e localização-base e conferir os novos dados no perfil público. |
 | RF13 | Criar duas categorias com preços diferentes em uma especialidade e conferir a exibição no perfil. |
 | RF14 | Informar preços de referência, serviços extras e formas de pagamento e conferir que aparecem no perfil apenas como informação. |
-| RF15 | Entrar como prestador e conferir o redirecionamento para `/perfil`. |
-| RF16 | Conferir que as categorias exibidas vêm de `GET /api/especialidades` e que cada uma filtra os prestadores. |
+| RF15 | Entrar como prestador e conferir que a tela inicial exibida é a do prestador, com acesso direto ao perfil. |
+| RF16 | Conferir que as categorias exibidas vêm de `GET /api/categorias-servicos` e que cada uma filtra os prestadores. |
 | RF17 | Buscar por serviço com CEP, bairro e cidade e conferir que só aparecem prestadores daquele serviço que atendem a região. |
 | RF18 | Simular uma posição de GPS e conferir o bairro identificado e a ordenação pela distância da localização-base. |
 | RF19 | Com avaliações cadastradas, conferir que o Top 10 de cada serviço segue a ordem das notas. |
@@ -155,13 +158,16 @@ Critério de aceitação de cada requisito funcional, como na coluna "Como valid
 | RF23 | Responder uma solicitação e conferir que um e-mail para o contratador entrou na fila (`Mail::fake`). |
 | RF24 | Aceitar e recusar orçamentos respondidos e conferir o campo `aceito`; tentar decidir um orçamento sem resposta ou já decidido e conferir a rejeição. |
 | RF25 | Aceitar um orçamento e conferir que foi criado exatamente um acordo não finalizado; simular falha na criação do acordo e conferir que o aceite foi desfeito. |
-| RF26 | Aceitar um orçamento e conferir que o link gerado usa o telefone do prestador com +55 e traz o resumo do orçamento. |
+| RF26 | Aceitar um orçamento e conferir que o link gerado usa o telefone do prestador com 55 e traz o resumo do orçamento. |
 | RF27 | Com solicitações e acordos em situações diferentes, conferir a lista e o status exibidos para cada parte. |
 | RF28 | Como prestador do acordo, marcar o serviço como finalizado e conferir o campo `finalizado`; como terceiro, conferir a resposta 403. |
 | RF29 | Finalizar um acordo e conferir o recibo com partes, serviço, valor e data de conclusão, visível para o contratador. |
 | RF30 | Depois da finalização, avaliar pelas duas partes e conferir o registro; antes da finalização, conferir a recusa. |
 | RF31 | Com avaliações registradas, conferir no perfil a lista de avaliações e a nota média calculada. |
 | RF32 | Finalizar um serviço e conferir que as duas partes recebem o lembrete para avaliar. |
+| RF33 | Cancelar uma solicitação aberta e conferir o status "cancelada"; tentar cancelar uma solicitação já decidida e conferir a rejeição. |
+| RF34 | Executar cada etapa do orçamento e conferir a notificação gerada para a outra parte; marcar como lidas e conferir `lida_em`. |
+| RF35 | Alterar nome, e-mail, foto e senha e conferir os novos dados; excluir a conta e conferir que o login deixa de funcionar. |
 
 ## 5. Requisitos não funcionais
 
@@ -177,9 +183,9 @@ Seguem a classificação de Sommerville (2011) adotada no material da disciplina
 | RNF04 | Portabilidade | Funciona nas duas últimas versões estáveis de Chrome, Edge, Firefox e Safari, em Android e iOS. | Teste manual por navegador | A verificar |
 | RNF05 | Desempenho | 95% das respostas da API em até 1 segundo, exceto envio de arquivos, com 50 usuários simultâneos. | Teste de carga | A verificar |
 | RNF06 | Desempenho | Maior elemento da página inicial (LCP) em até 2,5 segundos em conexão 4G simulada. | Lighthouse | A verificar |
-| RNF07 | Desempenho | A busca "perto de mim" responde em até 2 segundos. | Teste de carga na busca | Planejado |
+| RNF07 | Desempenho | A busca "perto de mim" responde em até 2 segundos. | Teste de carga na busca | A verificar |
 | RNF08 | Segurança | Autenticação por sessão com cookie HTTP-only e proteção CSRF (Laravel Sanctum). Senhas e códigos de verificação armazenados apenas com hash. | Inspeção do código e testes de login | Implementado |
-| RNF09 | Segurança | Todo endpoint que altera dados ou expõe dados de usuários exige autenticação, e as ações sobre um recurso só podem ser feitas por quem participa dele. | Testes de feature: sem login retorna 401; terceiro retorna 403 | Parcial |
+| RNF09 | Segurança | Todo endpoint que altera dados ou expõe dados de usuários exige autenticação, e as ações sobre um recurso só podem ser feitas por quem participa dele. | Testes de feature: sem login retorna 401; terceiro retorna 403 (`PrestadorOrcamentoPolicy`, `PortfolioPolicy`, `AcordoPolicy`) | Implementado |
 | RNF10 | Segurança | Códigos de verificação e de recuperação de senha expiram em 15 minutos. | Teste de integração com relógio simulado (pendente, issue #79) | Implementado |
 | RNF11 | Segurança | Envio de arquivos aceita só os tipos e tamanhos previstos (foto de perfil: jpeg, jpg e png; portfólio: jpg, jpeg, png, webp e mp4, até 10 MB). | Testes de validação | Implementado |
 | RNF13 | Disponibilidade | 99% de disponibilidade mensal em produção. | Monitoramento de disponibilidade | A verificar |
@@ -203,7 +209,7 @@ Seguem a classificação de Sommerville (2011) adotada no material da disciplina
 
 | ID | Categoria | Requisito e métrica | Verificação | Situação |
 |---|---|---|---|---|
-| RNF12 | Legal (privacidade) | Dados pessoais tratados conforme a LGPD (Lei nº 13.709/2018): coletar só o necessário, informar a finalidade e permitir a exclusão da conta. | Revisão com a equipe | Planejado |
+| RNF12 | Legal (privacidade) | Dados pessoais tratados conforme a LGPD (Lei nº 13.709/2018): coletar só o necessário, informar a finalidade e permitir a exclusão da conta. | Revisão com a equipe; a exclusão da conta existe (`DELETE /api/perfil`) | Parcial |
 
 ## 6. Restrições de escopo e regras de negócio
 
@@ -218,27 +224,31 @@ Seguem a classificação de Sommerville (2011) adotada no material da disciplina
 
 ### 6.2 Regras de negócio
 
-As regras RN12 a RN17 vêm dos casos de uso detalhados na issue #77 ([docs/casos-de-uso](../casos-de-uso/README.md)).
+As regras RN12 a RN17 vêm dos casos de uso detalhados na issue #77 ([docs/casos-de-uso](../casos-de-uso/README.md)). As regras RN18 a RN21 foram incluídas a partir do comportamento implementado na API.
 
 | ID | Regra | Situação |
 |---|---|---|
 | RN01 | O e-mail é único por usuário. | Implementado |
 | RN02 | O prestador informa cidade e ao menos uma especialidade, e atende a cidade toda ou ao menos um bairro. | Implementado |
-| RN03 | Quem atende a cidade toda é guardado com um indicador (`atende_cidade_toda`), e não com a lista de bairros, para ser encontrado também nos bairros que forem criados depois. | Parcial (cadastro pronto; busca planejada) |
+| RN03 | Quem atende a cidade toda é guardado com um indicador (`atende_cidade_toda`), e não com a lista de bairros, para ser encontrado também nos bairros que forem criados depois. | Implementado |
 | RN04 | Cada bairro é representado por um ponto central (latitude e longitude), sem polígonos, e pode ser ativado ou desativado. | Implementado |
 | RN05 | O valor de um orçamento é maior que zero. | Implementado |
 | RN06 | Aceitar um orçamento e criar o acordo acontecem juntos. | Implementado |
 | RN07 | Só o prestador dono do portfólio pode editar ou excluir seus itens. | Implementado |
 | RN08 | O telefone do prestador é convertido ao formato internacional (+55) para montar o link do WhatsApp. | Implementado |
-| RN09 | O recibo só é gerado depois que o prestador marca o serviço como finalizado. | Planejado |
-| RN10 | A avaliação ocorre depois da finalização, é feita pelas duas partes e alimenta o ranking Top 10 por serviço. | Planejado |
-| RN11 | Entre prestadores que atendem o mesmo bairro, a busca ordena pela distância entre a localização-base e o usuário. Avaliação e tempo de resposta podem entrar como critérios futuros. | Planejado |
-| RN12 | A solicitação de orçamento fica vinculada ao contratador que a fez, ao prestador escolhido e a uma especialidade que esse prestador oferece. | Parcial (a API exige prestador e especialidade, mas não confere se a especialidade é do prestador, e o solicitante ainda é fixo) |
-| RN13 | Só o prestador destinatário da solicitação pode respondê-la. | Planejado |
-| RN14 | Só o contratador que fez a solicitação pode aceitar ou recusar o orçamento. | Planejado |
-| RN15 | Só um orçamento respondido e ainda sem decisão pode ser aceito ou recusado. | Planejado |
-| RN16 | Cada orçamento aceito origina um único acordo, criado como não finalizado. | Parcial (o acordo nasce não finalizado, mas a API não impede um segundo acordo para o mesmo orçamento) |
+| RN09 | O recibo só é gerado depois que o prestador marca o serviço como finalizado. | Implementado |
+| RN10 | A avaliação ocorre depois da finalização, é feita pelas duas partes e alimenta o ranking Top 10 por serviço. | Implementado |
+| RN11 | Entre prestadores que atendem o mesmo bairro, a busca ordena pela distância entre a localização-base e o usuário. Avaliação e tempo de resposta podem entrar como critérios futuros. | Implementado |
+| RN12 | A solicitação de orçamento fica vinculada ao contratador que a fez, ao prestador escolhido e a uma especialidade que esse prestador oferece. | Implementado |
+| RN13 | Só o prestador destinatário da solicitação pode respondê-la. | Implementado |
+| RN14 | Só o contratador que fez a solicitação pode aceitar ou recusar o orçamento. | Implementado |
+| RN15 | Só um orçamento respondido e ainda sem decisão pode ser aceito ou recusado. | Implementado |
+| RN16 | Cada orçamento aceito origina um único acordo, criado como não finalizado. | Implementado |
 | RN17 | A recusa de um orçamento não gera acordo. | Implementado |
+| RN18 | Só o contratador pode cancelar a solicitação, e apenas enquanto ela não foi aceita, recusada ou concluída. | Implementado |
+| RN19 | O contato pelo WhatsApp só é liberado depois que o orçamento é aceito. | Implementado |
+| RN20 | Cada parte avalia um mesmo serviço uma única vez. | Implementado |
+| RN21 | O prestador não pode solicitar orçamento a si mesmo. | Implementado |
 
 ## 7. Como manter este documento
 

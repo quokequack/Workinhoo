@@ -1,0 +1,44 @@
+digraph G {
+  graph [fontname="Arial", fontsize=13, rankdir=TB, nodesep=0.4, ranksep=0.6, pad=0.25, bgcolor="white", compound=true, newrank=true, concentrate=true];
+  node  [fontname="Arial", fontsize=13, shape=tab, style="filled", fillcolor="white", color="#111111", penwidth=1.2, width=1.5, height=0.5];
+  edge  [style=dashed, arrowhead=vee, arrowsize=0.9, color="#111111", penwidth=1.0, fontname="Arial", fontsize=12];
+  subgraph cluster_frame {
+    label="pkg Visão geral"; labeljust=l; labelloc=t; color="#111111"; penwidth=1.2; fontsize=14;
+    subgraph cluster_sistema {
+      label=<<b>Workinhoo</b>>; labeljust=l; labelloc=t; color="#111111"; penwidth=1.2; fontsize=15;
+      subgraph cluster_front {
+        label=<«SPA» <b>workinhoo-front</b>>; labeljust=l; labelloc=t; color="#111111"; penwidth=1.2; fontsize=14;
+        router; views; components; composables; stores; mocks; services; utils; types; assets;
+      }
+      subgraph cluster_api {
+        label=<«API REST» <b>workinhoo-api</b>>; labeljust=l; labelloc=t; color="#111111"; penwidth=1.2; fontsize=14;
+        routes; database; tests; app; resources;
+      }
+    }
+    vue [label=<«framework»<br/>Vue.js>, height=0.7];
+    axios [label=<«biblioteca»<br/>Axios>, height=0.7];
+    leaflet [label=<«biblioteca»<br/>Leaflet>, height=0.7];
+    laravel [label=<«framework»<br/>Laravel>, height=0.7];
+  }
+  {rank=same; router;}
+  {rank=same; views;}
+  {rank=same; components; mocks;}
+  {rank=same; composables; stores;}
+  {rank=same; services; utils;}
+  {rank=same; types; assets;}
+  {rank=same; routes; database; tests;}
+  router -> views; router -> stores;
+  views -> components; views -> composables; views -> services; views -> stores; views -> types; views -> utils; views -> assets;
+  components -> composables; components -> services; components -> stores; components -> types; components -> utils; components -> assets;
+  composables -> services; composables -> stores; composables -> types; composables -> utils;
+  stores -> services; stores -> types;
+  services -> types; services -> utils;
+  utils -> types; utils -> assets;
+  mocks -> types; mocks -> utils; mocks -> assets;
+  services -> routes [label="«HTTP/JSON»", constraint=true];
+  routes -> app; database -> app; tests -> app; app -> resources;
+  views -> vue [ltail=cluster_front];
+  services -> axios;
+  components -> leaflet;
+  app -> laravel [ltail=cluster_api];
+}

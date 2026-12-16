@@ -1,0 +1,41 @@
+digraph G {
+  graph [fontname="Arial", fontsize=13, rankdir=TB, nodesep=0.45, ranksep=0.75, pad=0.25, bgcolor="white", splines=true, newrank=true, concentrate=true];
+  node  [fontname="Arial", fontsize=13, shape=tab, style="filled", fillcolor="white", color="#111111", penwidth=1.2, width=1.55, height=0.5];
+  edge  [style=dashed, arrowhead=vee, arrowsize=0.9, color="#111111", penwidth=1.0];
+  subgraph cluster_frame {
+    label="pkg workinhoo-api"; labeljust=l; labelloc=t; color="#111111"; penwidth=1.2; fontsize=14;
+    routes; database; resources;
+    subgraph cluster_app {
+      label=<<b>app</b>>; labeljust=l; labelloc=t; color="#111111"; penwidth=1.2; fontsize=14;
+      Providers; Console; Observers; Listeners; Actions; Services; Policies; Events; Mail; DTO; Enums; Exceptions; Models; Support;
+      subgraph cluster_http {
+        label=<<b>Http</b>>; labeljust=l; labelloc=t; color="#111111"; penwidth=1.2; fontsize=14;
+        Controllers; Requests; Resources;
+      }
+    }
+  }
+  {rank=same; routes; Providers; Console;}
+  {rank=same; Controllers; Observers; Listeners;}
+  {rank=same; Requests; Resources; Actions; Policies; Events; Mail;}
+  {rank=same; DTO; Services; Exceptions;}
+  {rank=same; Enums;}
+  {rank=same; Models; resources;}
+  {rank=same; Support; database;}
+  routes -> Controllers;
+  Controllers -> Requests; Controllers -> Resources; Controllers -> Actions; Controllers -> DTO; Controllers -> Events;
+  Controllers -> Exceptions; Controllers -> Models; Controllers -> Services;
+  Requests -> Enums; Requests -> Models;
+  Resources -> Enums; Resources -> Models;
+  Actions -> DTO; Actions -> Enums; Actions -> Exceptions; Actions -> Models; Actions -> Services; Actions -> Support;
+  Services -> Actions; Services -> Exceptions; Services -> Models;
+  Console -> Actions;
+  DTO -> Requests [constraint=false];
+  Enums -> Models;
+  Listeners -> Events; Listeners -> Mail;
+  Mail -> resources;
+  Models -> Support;
+  Observers -> Models; Observers -> Services;
+  Policies -> Models;
+  Providers -> Events; Providers -> Listeners; Providers -> Models; Providers -> Observers; Providers -> Policies;
+  database -> Models; database -> Support;
+}

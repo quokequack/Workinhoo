@@ -2,11 +2,11 @@
 
 Esta página apresenta as classes e as interfaces que estruturam o Workinhoo. Na API, as classes da aplicação estendem classes do Laravel e implementam contratos (interfaces) do framework e do pacote `tymon/jwt-auth`; a aplicação não declara interfaces próprias, e as dependências entre as suas classes são resolvidas pelo contêiner de serviços do Laravel, que injeta as instâncias pelos construtores. No front-end, as interfaces TypeScript definem o formato dos dados manipulados pelas telas.
 
-Os diagramas foram construídos a partir do código da branch `main` da API e da versão do front-end reorganizada nos PRs [#10](https://github.com/quokequack/workinhoo-front/pull/10) e [#11](https://github.com/quokequack/workinhoo-front/pull/11), em 13/12/2026. A organização das classes em pacotes está no [diagrama de pacotes](./diagrama-de-pacotes.md).
+Os diagramas foram construídos a partir do código da branch `main` da API e do front-end, em 16/12/2026. A organização das classes em pacotes está no [diagrama de pacotes](./diagrama-de-pacotes.md).
 
 ## Hierarquias e contratos da API
 
-O diagrama mostra, à esquerda, as interfaces; no centro, as classes do framework (estereótipo «Laravel») e a classe abstrata `Controller` da aplicação; à direita, exemplos de classes do Workinhoo que as especializam. A seta contínua com triângulo vazado representa a generalização (herança), e a seta tracejada com triângulo vazado, a realização de uma interface.
+O diagrama mostra, à esquerda, as interfaces; no centro, as classes do framework (estereótipo «Laravel») e a classe base `Controller` da aplicação; à direita, exemplos de classes do Workinhoo que as especializam. A seta contínua com triângulo vazado representa a generalização (herança), e a seta tracejada com triângulo vazado, a realização de uma interface.
 
 ```mermaid
 classDiagram
@@ -78,16 +78,17 @@ classDiagram
     Model ..|> Jsonable
     User --|> Model
     User ..|> AuthenticatableContract
-    SolicitacaoOrcamentoController --|> Controller
+    ReciboController --|> Controller
     PortfolioController --|> Controller
-    SolicitacaoOrcamentoRequest --|> FormRequest
-    RespostaOrcamentoRequest --|> FormRequest
-    PortfolioResource --|> JsonResource
+    SignupRequest --|> FormRequest
+    BuscaPrestadorRequest --|> FormRequest
+    SolicitacaoCompletaResource --|> JsonResource
+    PerfilPrestadorResource --|> JsonResource
     NovaSolicitacaoOrcamentoMailable --|> Mailable
     RespostaSolicitacaoOrcamentoMailable --|> Mailable
     PrestadorOrcamento --|> Model
     Acordo --|> Model
-    Prestador --|> Model
+    Notificacao --|> Model
     Usuario --|> User
     Usuario ..|> JWTSubject
 ```
@@ -105,107 +106,111 @@ Os nomes `MailableContract` e `AuthenticatableContract` são os apelidos usados 
 
 ## Classes do módulo de orçamento
 
-O módulo de orçamento implementa os casos de uso principais (UC25, UC26, UC27 e UC29). O primeiro diagrama mostra o controlador, o serviço, as ações e as entidades. As associações com navegabilidade indicam as dependências injetadas pelo construtor, e as dependências tracejadas indicam o uso de uma classe dentro de um método.
+O módulo de orçamento implementa os casos de uso principais (UC25, UC26, UC27 e UC29) e também o cancelamento, a finalização do serviço e o recibo. O primeiro diagrama mostra o controlador, a política de acesso, o observador, o serviço de notificações e as entidades. As associações com navegabilidade indicam as dependências injetadas pelo construtor, e as dependências tracejadas indicam o uso de uma classe dentro de um método.
 
 ```mermaid
 classDiagram
     direction TB
-    class SolicitacaoOrcamentoController {
-        -criaSolicitacao: CriaSolicitacao
-        -respondeSolicitacao: RespondeSolicitacao
-        -service: OrcamentoService
-        -exibeAcordosPorUsuario: ExibeAcordosPorUsuario
-        +novaSolicitacao(request) JsonResponse
-        +novaResposta(request) JsonResponse
-        +aceitaOrcamento(idSolicitacao) JsonResponse
-        +recusaOrcamento(idSolicitacao) JsonResponse
-        +acordosPorUsuario(idUsuario) JsonResponse
-        +redirecionaWhatsapp(idSolicitacao) RedirectResponse
+    class IntegracaoOrcamentoController {
+        +index(request) AnonymousResourceCollection
+        +show(solicitacao) SolicitacaoCompletaResource
+        +criar(request) JsonResponse
+        +responder(request) SolicitacaoCompletaResource
+        +aceitar(idSolicitacao) SolicitacaoCompletaResource
+        +recusar(idSolicitacao) SolicitacaoCompletaResource
+        +cancelar(idSolicitacao) SolicitacaoCompletaResource
+        +finalizar(idSolicitacao) SolicitacaoCompletaResource
+        +whatsapp(request, idSolicitacao) Response
+        +anexo(solicitacao, indice) Response
+        -alterar(id, acao) PrestadorOrcamento
+        -exigeAberta(solicitacao) void
     }
-    class OrcamentoService {
-        -criaAcordoAction: CriaAcordo
-        -aceitaOrcamentoAction: AceitaOrcamento
-        -recusaOrcamentoAction: RecusaOrcamento
-        +aceitaOrcamento(idSolicitacao) Acordo
-        +recusaOrcamento(idSolicitacao) PrestadorOrcamento
-        +redirecionaWhatsapp(idSolicitacao) string
-        -formatoInternacionalCelular(celular) string
+    class PrestadorOrcamentoPolicy {
+        +responder(usuario, solicitacao) bool
+        +decidir(usuario, solicitacao) bool
+        +view(usuario, solicitacao) bool
     }
-    class CriaSolicitacao {
-        +executa(dto) PrestadorOrcamento
+    class SolicitacaoObserver {
+        -notificacoes: NotificacoesService
+        +created(solicitacao) void
+        +updated(solicitacao) void
     }
-    class RespondeSolicitacao {
-        +executa(dto) PrestadorOrcamento
+    class AcordoObserver {
+        -notificacoes: NotificacoesService
+        +updated(acordo) void
     }
-    class ExibeAcordosPorUsuario {
-        +executa(idUsuario) Collection
+    class NotificacoesService {
+        +novaSolicitacao(solicitacao) void
+        +solicitacaoAlterada(solicitacao) void
+        +servicoConcluido(solicitacao) void
+        +avaliacaoRecebida(avaliacao) void
+        -enviar(usuarioId, solicitacaoId, tipo, titulo, texto) void
     }
-    class AceitaOrcamento {
-        +executa(solicitacao) PrestadorOrcamento
-    }
-    class RecusaOrcamento {
-        +executa(solicitacao) PrestadorOrcamento
-    }
-    class CriaAcordo {
-        +executa(solicitacao) Acordo
+    class StatusSolicitacao {
+        <<enumeration>>
+        AguardandoResposta
+        Respondida
+        Aceita
+        Recusada
+        Concluida
+        Cancelada
+        +daSolicitacao(solicitacao)$ StatusSolicitacao
     }
     class PrestadorOrcamento {
         descricao: string
+        servico: string
+        cidade: string
+        bairro: string
+        horarios: array
+        anexos: array
         valor: decimal
         observacao_prestador: string
         aceito: bool
+        respondido_em: datetime
+        decidido_em: datetime
+        cancelado_em: datetime
         +solicitante() Usuario
         +usuarioPrestador() Usuario
+        +acordo() Acordo
         +porId(id)$ PrestadorOrcamento
     }
     class Acordo {
         finalizado: bool
         +orcamento() PrestadorOrcamento
+        +recibo() Recibo
     }
     class Recibo {
         data_servico: date
         +acordo() Acordo
     }
-    SolicitacaoOrcamentoController --> CriaSolicitacao
-    SolicitacaoOrcamentoController --> RespondeSolicitacao
-    SolicitacaoOrcamentoController --> ExibeAcordosPorUsuario
-    SolicitacaoOrcamentoController --> OrcamentoService
-    OrcamentoService --> AceitaOrcamento
-    OrcamentoService --> RecusaOrcamento
-    OrcamentoService --> CriaAcordo
-    CriaSolicitacao ..> PrestadorOrcamento : «create»
-    RespondeSolicitacao ..> PrestadorOrcamento
-    ExibeAcordosPorUsuario ..> PrestadorOrcamento
-    AceitaOrcamento ..> PrestadorOrcamento
-    RecusaOrcamento ..> PrestadorOrcamento
-    CriaAcordo ..> Acordo : «create»
+    class Notificacao {
+        tipo: string
+        titulo: string
+        texto: string
+        lida_em: datetime
+    }
+    IntegracaoOrcamentoController ..> PrestadorOrcamentoPolicy : Gate
+    IntegracaoOrcamentoController ..> PrestadorOrcamento
+    IntegracaoOrcamentoController ..> Acordo : «create»
+    IntegracaoOrcamentoController ..> Recibo : «create»
+    SolicitacaoObserver --> NotificacoesService
+    AcordoObserver --> NotificacoesService
+    SolicitacaoObserver ..> PrestadorOrcamento : observa
+    AcordoObserver ..> Acordo : observa
+    NotificacoesService ..> Notificacao : «create»
+    StatusSolicitacao ..> PrestadorOrcamento
     Acordo "0..1" --> "1" PrestadorOrcamento : orcamento
     Recibo "0..1" --> "1" Acordo : acordo
 ```
 
-O segundo diagrama mostra as classes de apoio do módulo: os DTOs, criados a partir das requisições validadas; os eventos, disparados pelo controlador; os ouvintes, que tratam os eventos; e os e-mails, criados pelos ouvintes.
+O segundo diagrama mostra as classes de apoio do módulo: o recurso que converte a solicitação em JSON, os eventos disparados pelo controlador, os ouvintes que tratam os eventos e os e-mails criados pelos ouvintes.
 
 ```mermaid
 classDiagram
     direction LR
-    class SolicitacaoOrcamentoController
-    class SolicitacaoOrcamentoDTO {
-        -solicitante_id: int
-        -prestador_id: int
-        -especialidade_id: int
-        -descricao: string
-        -valor: float
-        -observacao_prestador: string
-        -aceito: bool
-        +fromRequest(request)$ SolicitacaoOrcamentoDTO
-        +toArray() array
-    }
-    class RespostaOrcamentoDTO {
-        +solicitacao_id: int
-        -valor: float
-        -observacao_prestador: string
-        +fromRequest(request)$ RespostaOrcamentoDTO
-        +toArray() array
+    class IntegracaoOrcamentoController
+    class SolicitacaoCompletaResource {
+        +toArray(request) array
     }
     class NovaSolicitacaoOrcamentoEvent {
         +email: string
@@ -237,35 +242,37 @@ classDiagram
         +envelope() Envelope
         +content() Content
     }
-    SolicitacaoOrcamentoController ..> SolicitacaoOrcamentoDTO : «create»
-    SolicitacaoOrcamentoController ..> RespostaOrcamentoDTO : «create»
-    SolicitacaoOrcamentoController ..> NovaSolicitacaoOrcamentoEvent : dispara
-    SolicitacaoOrcamentoController ..> RespostaSolicitacaoOrcamentoEvent : dispara
+    IntegracaoOrcamentoController ..> SolicitacaoCompletaResource : «create»
+    IntegracaoOrcamentoController ..> NovaSolicitacaoOrcamentoEvent : dispara
+    IntegracaoOrcamentoController ..> RespostaSolicitacaoOrcamentoEvent : dispara
     NovaSolicitacaoOrcamentoListener ..> NovaSolicitacaoOrcamentoEvent : trata
     RespostaSolicitacaoOrcamentoListener ..> RespostaSolicitacaoOrcamentoEvent : trata
     NovaSolicitacaoOrcamentoListener ..> NovaSolicitacaoOrcamentoMailable : «create»
     RespostaSolicitacaoOrcamentoListener ..> RespostaSolicitacaoOrcamentoMailable : «create»
 ```
 
+A primeira versão do módulo (`SolicitacaoOrcamentoController`, `OrcamentoService`, `SolicitacaoOrcamentoDTO`, `RespostaOrcamentoDTO` e as ações `CriaSolicitacao`, `RespondeSolicitacao`, `AceitaOrcamento`, `RecusaOrcamento` e `CriaAcordo`) continua no código, mas não está associada a nenhuma rota e por isso não aparece nos diagramas.
+
 ## Inventário das classes da API
 
 | Pacote | Superclasse ou contrato | Classes |
 |---|---|---|
-| `Http\Controllers` | `Controller` (abstrata, da aplicação) | `SolicitacaoOrcamentoController`, `PortfolioController`, `SignupController`, `AuthController`, `AlterarSenhaController`, `RecuperacaoSenhaController`, `VerificacaoEmailController` |
-| `Http\Controllers` | Nenhuma | `BairroController`, `CidadeController`, `EspecialidadeController` |
-| `Http\Requests` | `FormRequest` | 11 classes, como `SolicitacaoOrcamentoRequest`, `RespostaOrcamentoRequest`, `AcordoRequest`, `LoginRequest` e `SignupRequest` |
-| `Http\Resources` | `JsonResource` | `PortfolioResource`, `UsuarioAutenticadoResource`, `ListaBairroResource`, `ListaCidadeResource`, `ListaEspecialidadeResource` |
-| `Models` | `Model` | 13 modelos, como `Prestador`, `PrestadorOrcamento`, `Acordo`, `Recibo`, `Especialidade`, `Bairro` e `Cidade` |
+| `Http\Controllers` | `Controller` (da aplicação) | 9 classes: `AuthController`, `SignupController`, `AlterarSenhaController`, `RecuperacaoSenhaController`, `VerificacaoEmailController`, `PortfolioController`, `AvaliacaoController`, `ReciboController` e `SolicitacaoOrcamentoController` |
+| `Http\Controllers` | Nenhuma | 15 classes, como `IntegracaoOrcamentoController`, `PrestadorController`, `PerfilController`, `AvaliacaoServicoController`, `NotificacaoController` e `TornaPrestadorController` |
+| `Http\Requests` | `FormRequest` | 20 classes, como `SignupRequest`, `LoginRequest`, `BuscaPrestadorRequest`, `TornaPrestadorRequest` e `StoreAvaliacaoRequest` |
+| `Http\Resources` | `JsonResource` | 13 classes, como `SolicitacaoCompletaResource`, `PerfilPrestadorResource`, `ResumoPrestadorResource`, `ReciboResource` e `NotificacaoResource` |
+| `Models` | `Model` | 18 modelos, como `Prestador`, `PrestadorOrcamento`, `Acordo`, `Recibo`, `Avaliacao`, `AvaliacaoEstatistica`, `CategoriaServico` e `Notificacao` |
 | `Models` | `User` e `JWTSubject` | `Usuario` |
 | `Mail` | `Mailable` | `NovaSolicitacaoOrcamentoMailable`, `RespostaSolicitacaoOrcamentoMailable`, `RecuperarSenhaMailable`, `VerificarEmailMailable` |
+| `Enums` | `enum` (PHP) | `StatusSolicitacao` |
 | `Exceptions` | `Exception` (PHP) | `SolicitacaoNaoEncontradaException`, `TokenInvalidoException`, `UsuarioNaoEncontradoException` |
 | `Console` | `Command` | `CargaCidades`, `CargaBairros` |
 | `Providers` | `ServiceProvider` | `AppServiceProvider`, `EventServiceProvider` |
-| `Actions`, `Services`, `DTO`, `Events`, `Listeners`, `Policies` e `Support` | Nenhuma (classes simples) | 49 classes, como `CriaSolicitacao`, `OrcamentoService`, `SolicitacaoOrcamentoDTO`, `NovaSolicitacaoOrcamentoListener` e `UUID` |
+| `Actions`, `Services`, `DTO`, `Events`, `Listeners`, `Observers`, `Policies` e `Support` | Nenhuma (classes simples) | 66 classes, como `BuscaPrestadores`, `CriaAvaliacao`, `NotificacoesService`, `NovaAvaliacaoDTO`, `SolicitacaoObserver`, `PrestadorOrcamentoPolicy` e `UUID` |
 
 ## Interfaces TypeScript do front-end
 
-No front-end, as interfaces TypeScript do arquivo `src/types/prestador.ts` descrevem os dados de um prestador exibidos no perfil, e a interface `AuthUser`, em `src/types/usuario.ts`, descreve o usuário autenticado devolvido por `GET /api/auth/me`. A composição indica que as especialidades, os itens de portfólio e as avaliações fazem parte do objeto `Prestador`.
+No front-end, as interfaces TypeScript da pasta `src/types` descrevem os dados exibidos nas telas, já convertidos pelos adaptadores de `services/adaptadores.ts`. O diagrama mostra as interfaces do perfil do prestador (`prestador.ts`), da solicitação de orçamento (`solicitacao.ts`) e do usuário autenticado (`usuario.ts`). A composição indica que as especialidades, os itens de portfólio e as avaliações fazem parte do objeto `Prestador`, e que as partes e a resposta fazem parte da `Solicitacao`.
 
 ```mermaid
 classDiagram
@@ -273,40 +280,46 @@ classDiagram
     class Prestador {
         <<interface>>
         id: number
+        usuarioUuid: string
         nome: string
-        roles: string[]
         nota: number
         totalAvaliacoes: number
-        instagram: string
-        fotoPerfil: string
         bio: string
         area: AreaAtendida
         especialidades: Especialidade[]
         portfolio: PortfolioItem[]
         avaliacoes: Avaliacao[]
+        precosReferencia: PrecosReferencia
+        formasPagamento: string[]
+        extras: ServicoOferecido[]
+        servicosConcluidos: number
     }
     class AreaAtendida {
         <<interface>>
         cidade: string
         estado: string
+        atendeCidadeToda: boolean
         bairros: string[]
     }
     class Especialidade {
         <<interface>>
         id: number
         nome: string
-        servicos: string[]
         precoBase: number
+        servicos: ServicoOferecido[]
+    }
+    class ServicoOferecido {
+        <<interface>>
+        nome: string
+        preco: number
     }
     class PortfolioItem {
         <<interface>>
         id: number | string
+        tipoMidia: imagem | video
         imagemUrl: string
-        alt: string
         titulo: string
         descricao: string
-        data: string
-        categorias: string[]
     }
     class Avaliacao {
         <<interface>>
@@ -314,14 +327,45 @@ classDiagram
         nota: number
         texto: string
         autor: string
-        avatarUrl: string
-        data: string
+        tags: string[]
     }
-    class BarraRating {
+    class PrecosReferencia {
         <<interface>>
-        nota: number
-        count: number
-        percentual: number
+        hora: number
+        diaria: number
+        quinzena: number
+        mes: number
+    }
+    class Solicitacao {
+        <<interface>>
+        id: number
+        papel: PapelSolicitacao
+        status: StatusSolicitacao
+        especialidade: string
+        descricao: string
+        horarios: string[]
+        anexos: string[]
+        contratador: ParteSolicitacao
+        prestador: PrestadorSolicitacao
+        resposta: RespostaOrcamento
+        reciboId: number
+    }
+    class ParteSolicitacao {
+        <<interface>>
+        uuid: string
+        nome: string
+        contato: string
+    }
+    class PrestadorSolicitacao {
+        <<interface>>
+        id: number
+        profissao: string
+    }
+    class RespostaOrcamento {
+        <<interface>>
+        valor: number
+        observacao: string
+        respondidaEm: string
     }
     class AuthUser {
         <<interface>>
@@ -329,14 +373,22 @@ classDiagram
         nome: string
         email: string
         is_prestador: boolean
+        email_verificado: boolean
+        prestador_id: number
     }
     Prestador "1" *-- "1" AreaAtendida : area
     Prestador "1" *-- "*" Especialidade : especialidades
+    Especialidade "1" *-- "*" ServicoOferecido : servicos
     Prestador "1" *-- "*" PortfolioItem : portfolio
     Prestador "1" *-- "*" Avaliacao : avaliacoes
+    Prestador "1" *-- "1" PrecosReferencia : precosReferencia
+    Solicitacao "1" *-- "1" ParteSolicitacao : contratador
+    Solicitacao "1" *-- "1" PrestadorSolicitacao : prestador
+    Solicitacao "1" *-- "0..1" RespostaOrcamento : resposta
+    PrestadorSolicitacao --|> ParteSolicitacao
 ```
 
-A interface `BarraRating` descreve cada barra do resumo de notas da aba de avaliações. A interface `Solicitacao`, em `src/types/solicitacao.ts` (PR [#10](https://github.com/quokequack/workinhoo-front/pull/10)), descreve cada item da lista de solicitações recebidas pelo Prestador.
+Os tipos `StatusSolicitacao` (`aguardando`, `respondida`, `aceita`, `recusada`, `concluida` e `cancelada`) e `PapelSolicitacao` (`contratador` e `prestador`) são uniões de textos. As demais interfaces da pasta descrevem o resumo do prestador nas listas (`PrestadorResumo`), o recibo (`Recibo`), as notificações (`notificacao.ts`) e os catálogos de cidades, bairros e categorias (`catalogo.ts`).
 
 ## Referências
 

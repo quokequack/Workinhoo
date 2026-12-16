@@ -13,7 +13,7 @@ Os diagramas VCP, de sequência e de comunicação compõem a realização dos c
 
 ## Como os diagramas foram construídos
 
-Cada realização partiu da descrição do caso de uso (fluxo principal, fluxos alternativos, fluxos de exceção e regras de negócio) e foi conferida com o código da API (`workinhoo-api`) e do front-end (`workinhoo-front`). Assim, os nomes de classes e operações correspondem aos do código; os elementos que o caso de uso exige, mas que ainda não foram implementados, aparecem identificados como planejados, com a issue correspondente.
+Cada realização partiu da descrição do caso de uso (fluxo principal, fluxos alternativos, fluxos de exceção e regras de negócio) e foi conferida com o código da API (`workinhoo-api`) e do front-end (`workinhoo-front`), na branch `main` de 16/12/2026. Assim, os nomes de classes e operações correspondem aos do código.
 
 Os diagramas VCP, de sequência e de comunicação foram escritos em Mermaid, linguagem textual que o GitHub e o site de documentação convertem em imagem. Com isso, a fonte dos diagramas fica versionada junto com o restante da documentação e pode ser revisada em pull requests. O diagrama de atividades foi produzido como imagem (SVG, PNG e arquivo editável do diagrams.net), pois exige partições (raias), que o Mermaid não oferece.
 
@@ -23,9 +23,9 @@ As classes participantes foram categorizadas segundo o modelo fronteira, control
 
 | Estereótipo | Categoria | Responsabilidade | Exemplos no Workinhoo |
 |---|---|---|---|
-| «boundary» | Fronteira | Comunicar o sistema com os atores: telas usadas pelas pessoas e interfaces com sistemas externos | `ModalSolicitarOrcamento` (tela do Contratador), `NovaSolicitacaoOrcamentoMailable` (e-mail enviado pelo serviço de e-mail) |
-| «control» | Controle | Coordenar a realização de um caso de uso: receber as requisições, validar os dados, aplicar as regras e acionar as entidades | `SolicitacaoOrcamentoController`, `SolicitacaoOrcamentoRequest`, `CriaSolicitacao`, `OrcamentoService` |
-| «entity» | Entidade | Manter as informações persistentes do domínio | `PrestadorOrcamento`, `Acordo`, `Usuario`, `Prestador` |
+| «boundary» | Fronteira | Comunicar o sistema com os atores: telas usadas pelas pessoas e interfaces com sistemas externos | `ModalSolicitarOrcamento` e `SolicitacaoView` (telas do Contratador), `NovaSolicitacaoOrcamentoMailable` (e-mail enviado pelo serviço de e-mail) |
+| «control» | Controle | Coordenar a realização de um caso de uso: receber as requisições, validar os dados, aplicar as regras e acionar as entidades | `IntegracaoOrcamentoController`, `PrestadorOrcamentoPolicy`, `SolicitacaoObserver`, `NotificacoesService` |
+| «entity» | Entidade | Manter as informações persistentes do domínio | `PrestadorOrcamento`, `Acordo`, `Notificacao`, `Usuario`, `Prestador` |
 
 As interações respeitam as regras de comunicação entre essas categorias:
 
@@ -34,11 +34,15 @@ As interações respeitam as regras de comunicação entre essas categorias:
 3. objetos de entidade recebem mensagens apenas de controladores;
 4. controladores se comunicam com fronteiras, com entidades e com outros controladores, mas não com atores.
 
+A única exceção aparente é o evento de modelo do Eloquent: quando uma entidade `PrestadorOrcamento` é criada ou alterada, o framework aciona o observador `SolicitacaoObserver`. Nos diagramas, essa mensagem sai da entidade, mas é o framework que a dispara, e o observador é uma classe de controle.
+
 ### Correspondência com o código
 
-No Workinhoo, um único controlador HTTP, `SolicitacaoOrcamentoController`, recebe todas as requisições do processo de orçamento. A lógica de cada caso de uso fica nas classes do pacote `Actions` (uma por operação, como `CriaSolicitacao` e `AceitaOrcamento`) e no `OrcamentoService`, que coordena as operações compostas. A validação da entrada fica nas classes `FormRequest`, e o envio de e-mails, nos ouvintes de eventos (`Listeners`). Todas essas classes foram categorizadas como «control».
+No Workinhoo, um único controlador HTTP, `IntegracaoOrcamentoController`, recebe todas as requisições do processo de orçamento (rotas de `/api/orcamentos`). Ele valida a entrada com `$request->validate`, verifica a autorização na `PrestadorOrcamentoPolicy` por meio do `Gate` do Laravel e grava as entidades dentro de transações, com bloqueio da linha da solicitação. O envio de e-mails fica nos ouvintes de eventos (`Listeners`), e as notificações exibidas no sistema são criadas pelo `NotificacoesService`, acionado pelos observadores do Eloquent (`SolicitacaoObserver`, `AcordoObserver` e `AvaliacaoObserver`). Todas essas classes foram categorizadas como «control».
 
-As telas do front-end (componentes Vue) e as mensagens de e-mail (`Mailables`) são as fronteiras com os atores, e os modelos Eloquent são as entidades. As classes de apoio que não pertencem a nenhuma das três categorias, como os DTOs (`SolicitacaoOrcamentoDTO` e `RespostaOrcamentoDTO`) e os eventos (`NovaSolicitacaoOrcamentoEvent` e `RespostaSolicitacaoOrcamentoEvent`), aparecem como argumentos das mensagens, e não como classes participantes.
+As telas do front-end (componentes Vue) e as mensagens de e-mail (`Mailables`) são as fronteiras com os atores, e os modelos Eloquent são as entidades. As classes de apoio que não pertencem a nenhuma das três categorias, como os eventos (`NovaSolicitacaoOrcamentoEvent` e `RespostaSolicitacaoOrcamentoEvent`) e o recurso de resposta `SolicitacaoCompletaResource`, aparecem como argumentos ou retornos das mensagens, e não como classes participantes.
+
+A primeira versão do módulo, formada pelo `SolicitacaoOrcamentoController`, pelo `OrcamentoService` e pelas ações `CriaSolicitacao`, `RespondeSolicitacao`, `AceitaOrcamento`, `RecusaOrcamento` e `CriaAcordo`, continua no código, mas não está associada a nenhuma rota. Por isso, essas classes não aparecem nos diagramas.
 
 ## Convenções de notação
 
@@ -49,20 +53,21 @@ As telas do front-end (componentes Vue) e as mensagens de e-mail (`Mailables`) s
 | Mensagem assíncrona | Seta contínua com ponta aberta; usada para as saídas exibidas ao ator e para o envio de e-mails pela fila |
 | Retorno | Seta tracejada; informa o valor devolvido ou a resposta HTTP |
 | Nome das mensagens | Entre objetos do sistema, é o nome da operação no código. Entre ator e fronteira, descreve a ação na tela, como `informarDados` e `enviar` |
-| Fragmentos combinados | `alt` para alternativas com condição de guarda, `break` para a desistência do ator (fluxo alternativo) e `critical` para a transação do banco de dados |
+| Fragmentos combinados | `alt` para alternativas com condição de guarda, `break` para a desistência do ator (fluxo alternativo), `opt` para trechos opcionais e `critical` para a transação do banco de dados |
 | Uso de interação (`ref`) | Nota que atravessa as linhas de vida com a palavra `ref`, usada para trechos detalhados em outra interação |
-| Elementos planejados | Notas que indicam o que ainda não foi implementado e, quando houver, a issue correspondente |
 
 ## Situação da implementação
 
-A tabela resume o que já existe no código para cada caso de uso principal (branch `main` da API e PRs abertos do front-end, conferidos em 13/12/2026).
+A tabela resume o que existe no código para cada caso de uso principal (branch `main` da API e do front-end, conferidas em 16/12/2026).
 
-| Caso de uso | API (`workinhoo-api`) | Telas (`workinhoo-front`) | Pendências em relação ao caso de uso |
+| Caso de uso | API (`workinhoo-api`) | Telas (`workinhoo-front`) | Situação |
 |---|---|---|---|
-| UC25 | `POST /api/orcamentos/nova-solicitacao` implementada | `ModalSolicitarOrcamento` pronto, mas ainda sem chamada à API ([#65](https://github.com/quokequack/Workinhoo/issues/65)) | O solicitante está fixo no `SolicitacaoOrcamentoDTO` e a rota não exige sessão; a API ainda não recebe o local, a faixa de horário e as fotos informados na tela; a tela trata a descrição como opcional, mas a API a exige; a verificação da especialidade do prestador (RN12) não é feita |
-| UC26 | `POST /api/orcamentos/nova-resposta` implementada | `SecaoSolicitacoesRecebidas` e `ModalResponderSolicitacao` no PR [#10](https://github.com/quokequack/workinhoo-front/pull/10), ainda sem chamada à API ([#64](https://github.com/quokequack/Workinhoo/issues/64) e [#67](https://github.com/quokequack/Workinhoo/issues/67)) | Não há rota para listar as solicitações recebidas; a RN13 não é verificada |
-| UC27 | `POST /api/orcamentos/aceitar/{idSolicitacao}` e `GET /api/orcamentos/redirect/{idSolicitacao}` implementadas | Tela de detalhes da solicitação planejada ([#71](https://github.com/quokequack/Workinhoo/issues/71)) | A RN14 e a RN15 não são verificadas; a mensagem enviada ao WhatsApp é apenas uma saudação, sem o resumo do orçamento |
-| UC29 | `PUT /api/orcamentos/recusar/{idSolicitacao}` implementada | Tela de detalhes da solicitação planejada ([#71](https://github.com/quokequack/Workinhoo/issues/71)) | A RN14 e a RN15 não são verificadas |
+| UC25 | `POST /api/orcamentos/nova-solicitacao` (`IntegracaoOrcamentoController@criar`), com verificação da RN12 e da RN21 | `ModalSolicitarOrcamento`, aberto no perfil do Prestador (`PrestadorView`) | Implementado |
+| UC26 | `GET /api/orcamentos?papel=prestador` e `POST /api/orcamentos/nova-resposta` (`@responder`), com verificação da RN05 e da RN13 | `SecaoSolicitacoesRecebidas` e `ModalResponderSolicitacao`, também disponível na `SolicitacaoView` | Implementado |
+| UC27 | `POST /api/orcamentos/aceitar/{idSolicitacao}` e `GET /api/orcamentos/redirect/{idSolicitacao}`, com verificação da RN14, RN15 e RN19 | `SolicitacaoView` (aceite com confirmação e botão do WhatsApp) | Implementado. A mensagem enviada ao WhatsApp traz a descrição do serviço, mas não o valor do orçamento (RF26) |
+| UC29 | `PUT /api/orcamentos/recusar/{idSolicitacao}`, com verificação da RN14 e da RN15 | `SolicitacaoView` (recusa com confirmação) | Implementado |
+
+Além dos quatro casos de uso principais, o processo de orçamento conta com o cancelamento da solicitação pelo Contratador (`PUT /api/orcamentos/cancelar/{id}`), a finalização do serviço pelo Prestador (`POST /api/orcamentos/finalizar/{id}`), que gera o recibo, e a avaliação mútua (`POST /api/avaliacoes`).
 
 ## Referências
 

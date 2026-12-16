@@ -43,9 +43,10 @@ flowchart LR
         ROT["routes/api.php"]
         CTRL["Http/Controllers"]
         REQ["Http/Requests<br/>(validação)"]
+        POL["Policies<br/>(autorização)"]
     end
     subgraph M["Model"]
-        ACT["Actions e Services<br/>(regras de negócio)"]
+        ACT["Actions, Services e Observers<br/>(regras de negócio)"]
         MOD["Models<br/>(Eloquent)"]
     end
     DB[("PostgreSQL")]
@@ -53,6 +54,7 @@ flowchart LR
     SPA -->|"requisição HTTP"| ROT
     ROT --> CTRL
     CTRL --> REQ
+    CTRL --> POL
     CTRL --> ACT
     ACT --> MOD
     MOD --> DB
@@ -63,61 +65,70 @@ flowchart LR
 
 | Camada MVC | Onde está no código | Responsabilidade no Workinhoo |
 |---|---|---|
-| Model | `app/Models` (Eloquent), `app/Actions` e `app/Services` | Os modelos mapeiam as tabelas e os relacionamentos; as ações e os serviços aplicam as regras de negócio, como criar o acordo na mesma transação do aceite |
+| Model | `app/Models` (Eloquent), `app/Actions`, `app/Services` e `app/Observers` | Os modelos mapeiam as tabelas e os relacionamentos; as ações e os serviços aplicam as regras de negócio, e os observadores reagem às alterações dos modelos para gerar as notificações |
 | View | `workinhoo-front/src/views` e `src/components`; na API, `app/Http/Resources` e `resources/views/emails` | As telas exibem os dados e capturam as ações do usuário; na API, a visão é a representação JSON das respostas e o corpo dos e-mails |
-| Controller | `routes/api.php`, `app/Http/Controllers` e `app/Http/Requests` | As rotas direcionam cada requisição a um método de controlador; os Form Requests validam a entrada; o controlador aciona as ações e devolve a resposta |
+| Controller | `routes/api.php`, `app/Http/Controllers`, `app/Http/Requests` e `app/Policies` | As rotas direcionam cada requisição a um método de controlador; os Form Requests ou o próprio controlador validam a entrada; as políticas autorizam o acesso; o controlador aciona o modelo e devolve a resposta |
 
 ### O padrão no código
 
 O fluxo do aceite de um orçamento (UC27) ilustra as três camadas. A rota associa a URL ao método do controlador:
 
 ```php title="workinhoo-api/routes/api.php"
-Route::prefix('orcamentos')->group(function () {
-    Route::controller(SolicitacaoOrcamentoController::class)->group(function () {
-        Route::post('/nova-solicitacao', 'novaSolicitacao');
-        Route::post('/nova-resposta', 'novaResposta');
-        Route::post('/aceitar/{idSolicitacao}', 'aceitaOrcamento');
-        Route::put('/recusar/{idSolicitacao}', 'recusaOrcamento');
-        Route::get('/redirect/{idSolicitacao}', 'redirecionaWhatsapp');
+Route::middleware('auth:sanctum')->prefix('orcamentos')->group(function () {
+    Route::controller(IntegracaoOrcamentoController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::get('/{solicitacao}', 'show')->whereNumber('solicitacao');
+        Route::post('/nova-solicitacao', 'criar');
+        Route::post('/nova-resposta', 'responder');
+        Route::post('/aceitar/{idSolicitacao}', 'aceitar');
+        Route::put('/recusar/{idSolicitacao}', 'recusar');
+        Route::put('/cancelar/{idSolicitacao}', 'cancelar');
+        Route::post('/finalizar/{idSolicitacao}', 'finalizar');
+        Route::get('/redirect/{idSolicitacao}', 'whatsapp');
     });
 });
 ```
 
-O controlador não contém regras de negócio: ele delega a operação ao serviço e devolve a resposta em JSON.
+O controlador recebe a requisição, consulta a política de acesso para saber se o usuário pode decidir sobre o orçamento (RN14) e confere se ele ainda está aberto (RN15). Em seguida, aciona o modelo: marca o orçamento como aceito e cria o acordo na mesma transação (RN06 e RN16). A resposta é devolvida em JSON pelo `SolicitacaoCompletaResource`.
 
-```php title="workinhoo-api/app/Http/Controllers/Orcamento/SolicitacaoOrcamentoController.php"
-public function aceitaOrcamento(int $idSolicitacao): JsonResponse
+```php title="workinhoo-api/app/Http/Controllers/Orcamento/IntegracaoOrcamentoController.php"
+public function aceitar(int $idSolicitacao)
 {
-    try {
-        $this->service->aceitaOrcamento($idSolicitacao);
-
-        return $this->sucesso('Acordo criado!');
-    } catch (\Exception $e) {
-        Log::error($e->getMessage());
-
-        return response()->json($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
-    }
+    return new SolicitacaoCompletaResource($this->alterar($idSolicitacao, function ($solicitacao) {
+        Gate::authorize('decidir', $solicitacao);
+        if ($solicitacao->aceito === true && ! $solicitacao->cancelado_em) {
+            return;
+        }
+        $this->exigeAberta($solicitacao);
+        abort_if($solicitacao->valor === null, 422, 'Aguarde a resposta do prestador.');
+        $solicitacao->update(['aceito' => true, 'decidido_em' => now()]);
+        Acordo::query()->firstOrCreate(['orcamento_id' => $solicitacao->id], ['finalizado' => false]);
+    }));
 }
-```
 
-A regra de negócio fica no modelo, no sentido amplo do MVC: o serviço localiza o orçamento e executa, na mesma transação, as ações que o marcam como aceito e criam o acordo (RN06).
-
-```php title="workinhoo-api/app/Services/OrcamentoService.php"
-public function aceitaOrcamento(int $idSolicitacao): Acordo
+private function alterar(int $id, callable $acao): PrestadorOrcamento
 {
-    $solicitacao = PrestadorOrcamento::porId($idSolicitacao);
+    return DB::transaction(function () use ($id, $acao) {
+        $solicitacao = PrestadorOrcamento::query()->lockForUpdate()->findOrFail($id);
+        $acao($solicitacao);
 
-    if (! $solicitacao) {
-        throw SolicitacaoNaoEncontradaException::exception();
-    }
-
-    return DB::transaction(function () use ($solicitacao) {
-        $this->aceitaOrcamentoAction->executa($solicitacao);
-
-        return $this->criaAcordoAction->executa($solicitacao);
+        return $solicitacao->fresh();
     });
 }
 ```
+
+A regra de autorização fica separada do controlador, na política de acesso. O Laravel a encontra pelo nome do modelo e a executa quando o controlador chama `Gate::authorize`:
+
+```php title="workinhoo-api/app/Policies/PrestadorOrcamentoPolicy.php"
+public function decidir(Usuario $usuario, PrestadorOrcamento $solicitacao): bool
+{
+    return $solicitacao->solicitante_id === $usuario->id;
+}
+```
+
+Por fim, a alteração do modelo aciona o `SolicitacaoObserver`, que pede ao `NotificacoesService` a notificação "orcamento-aceito" para o Prestador. Assim, a notificação não depende de o controlador lembrar de criá-la.
+
+No processo de orçamento, a lógica do caso de uso ficou concentrada no controlador, que grava os modelos diretamente. Nos demais módulos, como busca, avaliações e cadastro, os controladores delegam a regra de negócio a classes de ação (`BuscaPrestadores`, `CriaAvaliacao`, `CriaPrestador`), que fazem parte do modelo no sentido amplo do MVC.
 
 ### MVC e as categorias BCE
 
@@ -127,13 +138,13 @@ O MVC e as categorias fronteira, controle e entidade (BCE), usadas nos [diagrama
 |---|---|---|
 | Telas e componentes Vue | View | «boundary» |
 | Mailables e templates de e-mail | View | «boundary» (fronteira com o serviço de e-mail) |
-| Controladores e Form Requests | Controller | «control» |
-| Actions, Services e Listeners | Model (regras de negócio) | «control» |
+| Controladores, Form Requests e Policies | Controller | «control» |
+| Actions, Services, Observers e Listeners | Model (regras de negócio) | «control» |
 | Models Eloquent | Model | «entity» |
 
 ## Organização do front-end
 
-O Vue.js organiza a interface em componentes de arquivo único (`.vue`), que reúnem o template da tela, o estado reativo e a lógica, escrita com a Composition API (`<script setup>`). As telas (`views`) são compostas por componentes (`components`); o Vue Router carrega cada tela sob demanda e bloqueia as rotas que exigem sessão; o Pinia guarda o usuário autenticado (`stores/auth.ts`); e o pacote `services` concentra as chamadas à API feitas com o Axios. Assim, a separação entre apresentação, estado e acesso a dados também existe no front-end, embora o Vue não siga o MVC de forma estrita.
+O Vue.js organiza a interface em componentes de arquivo único (`.vue`), que reúnem o template da tela, o estado reativo e a lógica, escrita com a Composition API (`<script setup>`). As telas (`views`) são compostas por componentes (`components`); o Vue Router carrega cada tela sob demanda e bloqueia as rotas que exigem sessão; o Pinia guarda o usuário autenticado e os avisos exibidos na tela (`stores/auth.ts` e `stores/avisos.ts`); e o pacote `services` concentra as chamadas à API feitas com o Axios e converte as respostas para os tipos das telas (`adaptadores.ts`). Assim, a separação entre apresentação, estado e acesso a dados também existe no front-end, embora o Vue não siga o MVC de forma estrita.
 
 ## Referências
 

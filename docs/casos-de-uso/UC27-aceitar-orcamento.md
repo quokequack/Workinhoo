@@ -17,8 +17,8 @@ O Contratador utiliza o sistema para aceitar um orçamento respondido pelo Prest
 4. O sistema apresenta os dados do orçamento, incluindo o valor e as observações informadas pelo Prestador, quando existentes.
 5. O Contratador aceita o orçamento.
 6. O sistema verifica se o orçamento está apto para aceite (conforme a RN14 e a RN15).
-7. O sistema registra o aceite do orçamento e cria um acordo entre o Contratador e o Prestador (conforme a RN06 e a RN16).
-8. O sistema executa o caso de uso UC28 (Enviar orçamento ao WhatsApp), e o caso de uso termina.
+7. O sistema registra o aceite do orçamento, cria um acordo entre o Contratador e o Prestador (conforme a RN06 e a RN16) e notifica o Prestador.
+8. O sistema libera o contato e executa o caso de uso UC28 (Enviar orçamento ao WhatsApp), conforme a RN19, e o caso de uso termina.
 
 ## Fluxos Alternativos
 
@@ -51,6 +51,7 @@ O orçamento é registrado como aceito, um acordo não finalizado é criado e o 
 - RN14: Só o contratador que fez a solicitação pode aceitar ou recusar o orçamento.
 - RN15: Só um orçamento respondido e ainda sem decisão pode ser aceito ou recusado.
 - RN16: Cada orçamento aceito origina um único acordo, criado como não finalizado.
+- RN19: O contato pelo WhatsApp só é liberado depois que o orçamento é aceito.
 - RP06 e RP08 (restrições de escopo): a negociação final ocorre fora do sistema, pelo WhatsApp, sem intermediação financeira da plataforma.
 
 ## Diagramas relacionados

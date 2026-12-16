@@ -11,7 +11,7 @@ O Prestador utiliza o sistema para responder a uma solicitação de orçamento r
 
 ## Fluxo Principal
 
-1. O Prestador acessa as solicitações de orçamento recebidas.
+1. O Prestador acessa as solicitações de orçamento recebidas, na tela inicial ou na lista de solicitações.
 2. O sistema apresenta as solicitações.
 3. O Prestador seleciona uma solicitação.
 4. O sistema apresenta os dados da solicitação selecionada.
@@ -19,7 +19,7 @@ O Prestador utiliza o sistema para responder a uma solicitação de orçamento r
 6. O Prestador confirma o envio da resposta.
 7. O sistema valida os dados informados (conforme a RN05 e a RN13).
 8. O sistema registra a resposta do orçamento.
-9. O sistema notifica o Contratador por e-mail.
+9. O sistema notifica o Contratador por e-mail e na central de notificações.
 10. O sistema informa ao Prestador que a resposta foi enviada, e o caso de uso termina.
 
 ## Fluxos Alternativos
@@ -43,6 +43,12 @@ b) O caso de uso termina sem registrar a resposta.
 a) No passo 7, caso o valor não seja informado ou não seja maior que zero (conforme a RN05), o sistema informa ao Prestador que o valor deve ser numérico e maior que zero.
 
 b) O caso de uso retorna ao passo 5.
+
+**Solicitação indisponível**
+
+a) No passo 7, caso o Contratador tenha cancelado a solicitação ou ela já tenha uma decisão registrada, o sistema informa ao Prestador que a solicitação não pode mais ser alterada.
+
+b) O caso de uso termina sem registrar a resposta.
 
 ## Pré-condições
 

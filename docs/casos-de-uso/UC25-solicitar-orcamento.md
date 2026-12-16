@@ -13,11 +13,11 @@ O Contratador utiliza o sistema para solicitar um orçamento a um Prestador de s
 
 1. O Contratador seleciona um Prestador e solicita um orçamento.
 2. O sistema solicita os dados do serviço desejado.
-3. O Contratador informa o serviço, o local, a descrição e o horário desejado.
+3. O Contratador informa o serviço, o local, a descrição e as faixas de horário desejadas e, se quiser, anexa até quatro fotos.
 4. O Contratador confirma o envio da solicitação.
 5. O sistema valida os dados informados.
 6. O sistema registra a solicitação de orçamento.
-7. O sistema notifica o Prestador por e-mail.
+7. O sistema notifica o Prestador por e-mail e na central de notificações.
 8. O sistema informa ao Contratador que a solicitação foi enviada, e o caso de uso termina.
 
 ## Fluxos Alternativos
@@ -36,6 +36,12 @@ a) No passo 5, caso os dados informados sejam inválidos ou incompletos, ou a es
 
 b) O caso de uso retorna ao passo 3.
 
+**Prestador indisponível**
+
+a) No passo 5, caso o Prestador tenha excluído a conta ou seja o próprio Contratador (conforme a RN21), o sistema informa que a solicitação não pode ser enviada.
+
+b) O caso de uso termina sem registrar a solicitação.
+
 ## Pré-condições
 
 - O Contratador está autenticado no sistema.
@@ -43,11 +49,12 @@ b) O caso de uso retorna ao passo 3.
 
 ## Resultado (Pós-condições)
 
-A solicitação de orçamento é registrada e permanece aguardando a resposta do Prestador.
+A solicitação de orçamento é registrada com o status "aguardando resposta" e permanece aguardando a resposta do Prestador.
 
 ## Regras de Negócio
 
 - RN12: A solicitação de orçamento fica vinculada ao contratador que a fez, ao prestador escolhido e a uma especialidade que esse prestador oferece.
+- RN21: O prestador não pode solicitar orçamento a si mesmo.
 
 ## Diagramas relacionados
 

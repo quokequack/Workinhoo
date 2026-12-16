@@ -16,7 +16,7 @@ O Contratador utiliza o sistema para recusar um orçamento respondido pelo Prest
 4. O sistema apresenta os dados do orçamento, incluindo o valor e as observações informadas pelo Prestador, quando existentes.
 5. O Contratador recusa o orçamento.
 6. O sistema verifica se o orçamento está apto para recusa (conforme a RN14 e a RN15).
-7. O sistema registra a recusa do orçamento, sem criar um acordo (conforme a RN17).
+7. O sistema registra a recusa do orçamento, sem criar um acordo (conforme a RN17), e notifica o Prestador.
 8. O sistema informa ao Contratador que o orçamento foi recusado, e o caso de uso termina.
 
 ## Fluxos Alternativos

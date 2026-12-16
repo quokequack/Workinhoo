@@ -17,7 +17,7 @@ Detalhar os casos de uso relacionados ao processo de orçamento de serviços do 
 
 A UC28 (Enviar orçamento ao WhatsApp) é um caso de uso do Sistema, incluído pela UC27, e não foi detalhada nesta entrega.
 
-As regras de negócio citadas nos casos de uso (RN05, RN06 e RN12 a RN17) e as restrições de escopo (RP06 e RP08) estão definidas no [documento de requisitos](../requisitos/README.md).
+As regras de negócio citadas nos casos de uso (RN05, RN06, RN12 a RN17, RN19 e RN21) e as restrições de escopo (RP06 e RP08) estão definidas no [documento de requisitos](../requisitos/README.md).
 
 ## Realização dos casos de uso
 
@@ -34,7 +34,7 @@ Cada caso de uso principal foi realizado nos diagramas UML da especificação:
 
 Os casos de uso selecionados contemplam o processo de orçamento, desde a solicitação realizada pelo Contratador até o aceite ou a recusa da resposta fornecida pelo Prestador.
 
-A documentação descreve o comportamento esperado do sistema, considerando os artefatos existentes e a implementação atual como referência complementar.
+Os quatro casos de uso estão implementados na API e no front-end. A descrição foi conferida com o código em 16/12/2026. O Contratador também pode cancelar uma solicitação ainda sem decisão (RF33), o que encerra o processo antes do aceite ou da recusa.
 
 ## Referências
 
